@@ -17,7 +17,7 @@ const CY = 60;
 const CH = 112;
 const CLOUD: Node[] = [
   { id: "factory", x: 24, y: CY, w: 240, h: CH, title: "Nebius Token Factory", lines: ["Super VL writes training data, reads plan photos"] },
-  { id: "training", x: 288, y: CY, w: 240, h: CH, title: "Training · 8× B200", lines: ["NVIDIA Nemotron becomes", "Seraph Flash + Seraph 120B"] },
+  { id: "training", x: 288, y: CY, w: 240, h: CH, title: "Training · B200 and H200", lines: ["NVIDIA Nemotron becomes", "Seraph Flash + Seraph 120B"] },
   { id: "tavily", x: 552, y: CY, w: 240, h: CH, title: "Tavily", lines: ["Hazard lookup, official sources only"] },
   { id: "supabase", x: 816, y: CY, w: 240, h: CH, title: "Supabase", lines: ["Incident record, next training data"] },
   { id: "vercel", x: 1080, y: CY, w: 240, h: CH, title: "Vercel", lines: ["Live link + Fireground Bench"] },
@@ -94,7 +94,7 @@ const MODELS = [
   {
     base: "Nemotron 3.5 Lightning",
     size: "30B parameters, 3B active per token",
-    how: "full fine-tune",
+    how: "LoRA adapter",
     name: "Seraph Flash",
     job: "Every phone call with a resident and every radio message",
   },
@@ -221,7 +221,7 @@ export default function How() {
             ))}
           </div>
           <p className="max-w-[780px] text-[15px] leading-relaxed text-ink2">
-            Both are trained on 8× B200. The training data starts from code: it invents each fire and knows the truth. Nemotron 3.5 Super VL, served on Nebius Token Factory, only turns those facts into spoken lines, so every label is exact.
+            Both are LoRA adapters: Seraph Flash was trained on one H200, Seraph 120B on two B200. The training data starts from code: it invents each fire and knows the truth. Nemotron 3.5 Super VL, served on Nebius Token Factory, only turns those facts into spoken lines, so every label is exact.
           </p>
         </section>
       </main>
