@@ -118,6 +118,11 @@ async function ask(b: Backend, system: string, user: string) {
   return { output, ms: Date.now() - t0 };
 }
 
+// A model that gave no answer is left alone for a short while, so the next calls go straight to the one that
+// does answer instead of each waiting out the same silence.
+const quietUntil = new Map<string, number>();
+const QUIET_MS = 30_000;
+
 export async function POST(request: Request) {
   let body: { task?: string; user?: string };
   try {
@@ -132,12 +137,18 @@ export async function POST(request: Request) {
   }
   const tried: { id: string; error: string }[] = [];
   for (const b of chain(task)) {
+    if ((quietUntil.get(b.id) ?? 0) > Date.now()) {
+      tried.push({ id: b.id, error: "gave no answer a moment ago" });
+      continue;
+    }
     try {
       const { output, ms } = await ask(b, models.prompts[task], user);
       return Response.json({ ok: true, task, output, by: { id: b.id, label: b.label }, ms, tried });
     } catch (e) {
       const err = e as Error;
-      tried.push({ id: b.id, error: err.name === "TimeoutError" ? `no answer in ${b.timeout / 1000} s` : err.message.slice(0, 120) });
+      const silent = err.name === "TimeoutError";
+      if (silent) quietUntil.set(b.id, Date.now() + QUIET_MS);
+      tried.push({ id: b.id, error: silent ? `no answer in ${b.timeout / 1000} s` : err.message.slice(0, 120) });
     }
   }
   return Response.json({ ok: false, task, tried });
