@@ -3,10 +3,11 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { building } from "@/lib/building";
 import { reduce } from "@/lib/events";
 import { EVENTS, replay } from "@/lib/replay";
+import { CALL_NUMBER, prettyNumber } from "@/lib/site";
 import { Brand } from "./Chrome";
 import { Exercise, Icon } from "./ui";
 
@@ -15,8 +16,6 @@ const Building3D = dynamic(() => import("./Building3D"), { ssr: false });
 export default function Front() {
   const router = useRouter();
   const scene = useMemo(() => reduce(EVENTS, 58), []);
-  const [phone, setPhone] = useState("");
-  const [asked, setAsked] = useState(false);
   const flats = building.flats.length;
 
   return (
@@ -55,23 +54,13 @@ export default function Front() {
               <Icon.play size={20} />
               Replay the fire
             </button>
-            <form
-              className="glass flex h-16 items-center gap-2 !rounded-full pl-6 pr-2"
-              onSubmit={(e) => {
-                e.preventDefault();
-                setAsked(true);
-              }}
-            >
-              <label htmlFor="phone" className="sr-only">
-                Your phone number
-              </label>
-              <input id="phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Your phone number" className="mono w-[200px] min-w-0 bg-transparent text-[16px] outline-none" />
-              <button type="submit" className="btn btn-ghost">
-                <Icon.phone size={18} />
-                Call me
-              </button>
-            </form>
-            {asked ? <span className="glass-thin rounded-full px-4 py-3 text-[14px] text-ink2">Calls open once the voice line is connected.</span> : null}
+            {CALL_NUMBER ? (
+              <a href={`tel:${CALL_NUMBER}`} className="glass flex h-16 items-center gap-3 !rounded-full pl-6 pr-7 hover:brightness-125" aria-label={`Call Mayday on ${prettyNumber(CALL_NUMBER)}`}>
+                <Icon.phone size={20} />
+                <span className="display text-[20px] font-medium">Call</span>
+                <span className="mono text-[19px]">{prettyNumber(CALL_NUMBER)}</span>
+              </a>
+            ) : null}
           </div>
         </div>
 
