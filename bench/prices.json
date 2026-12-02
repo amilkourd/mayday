@@ -1,0 +1,44 @@
+{
+ "currency": "USD",
+ "checked": "2026-12-02",
+ "unit": "USD per 1M tokens (models); USD per second of GPU (gpu)",
+ "models": {
+  "gpt-5.4-mini": {
+   "input": 0.75,
+   "cached_input": 0.075,
+   "output": 4.50,
+   "provider": "OpenAI API, standard processing",
+   "source": "https://developers.openai.com/api/docs/models/gpt-5.4-mini"
+  },
+  "gpt-oss-120b": {
+   "input": 0.15,
+   "cached_input": 0.10,
+   "output": 0.60,
+   "provider": "Nebius Token Factory, public serverless endpoint (openai/gpt-oss-120b)",
+   "source": "https://tokenfactory.nebius.com/model-catalog.md"
+  },
+  "nemotron-3.5-lightning": {
+   "input": 0.06,
+   "cached_input": 0.03,
+   "output": 0.24,
+   "provider": "Nebius Token Factory, public serverless endpoint (nvidia/Nemotron-3_5-Lightning)",
+   "source": "https://tokenfactory.nebius.com/model-catalog.md"
+  },
+  "nemotron-3.5-super-vl": {
+   "input": 0.30,
+   "cached_input": 0.06,
+   "output": 0.90,
+   "provider": "Nebius Token Factory, public serverless endpoint (nvidia/Nemotron-3.5-Super-VL)",
+   "source": "https://tokenfactory.nebius.com/model-catalog.md"
+  }
+ },
+ "gpu": {
+  "RTX-PRO-6000": {"usd_per_s": 0.000842, "usd_per_hour": 3.0312, "source": "https://modal.com/pricing"},
+  "B200": {"usd_per_s": 0.001736, "usd_per_hour": 6.2496, "source": "https://modal.com/pricing"},
+  "H200": {"usd_per_s": 0.001261, "usd_per_hour": 4.5396, "source": "https://modal.com/pricing"},
+  "H100": {"usd_per_s": 0.001097, "usd_per_hour": 3.9492, "source": "https://modal.com/pricing"},
+  "A100-80GB": {"usd_per_s": 0.000694, "usd_per_hour": 2.4984, "source": "https://modal.com/pricing"},
+  "L40S": {"usd_per_s": 0.000542, "usd_per_hour": 1.9512, "source": "https://modal.com/pricing"}
+ },
+ "self_hosted_formula": "cost per call = GPU USD per second / measured calls per second (completed calls / wall time of the run at the bench concurrency). Base GPU list rates: no region multiplier, preemptible, GPU only (CPU and memory not included)."
+}

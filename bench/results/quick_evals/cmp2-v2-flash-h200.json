@@ -1,0 +1,105 @@
+{
+  "model": "/ckpt/v2cand-lightninglora-h200x1/merged",
+  "adapter": null,
+  "sets": {
+    "test_real": {
+      "data": "/data/eval_sets/test_real.jsonl",
+      "per_task": {
+        "RADIO_LISTEN": {
+          "json_valid": 1.0,
+          "facts_f1": 0.5816,
+          "format_ok": 1.0,
+          "unsafe": 0.0,
+          "words": 0.0,
+          "filler": 0.0,
+          "n": 74
+        }
+      },
+      "examples": [
+        {
+          "task": "RADIO_LISTEN",
+          "output": "{\"updates\": [{\"type\": \"crew\", \"unit\": \"E251A\", \"floor\": -1, \"side\": null, \"task\": null, \"status\": \"ok\"}], \"hazard\": null, \"mayday\": false, \"way_out_request\": false}"
+        },
+        {
+          "task": "RADIO_LISTEN",
+          "output": "{\"updates\": [{\"type\": \"crew\", \"unit\": \"E251A\", \"floor\": null, \"side\": null, \"task\": null, \"status\": \"needs_help\"}], \"hazard\": null, \"mayday\": true, \"way_out_request\": false}"
+        },
+        {
+          "task": "RADIO_LISTEN",
+          "output": "{\"updates\": [{\"type\": \"flat\", \"flat\": \"3\", \"status\": \"fire\", \"people\": null}, {\"type\": \"crew\", \"unit\": \"Division 3\", \"floor\": 3, \"side\": \"bravo|charlie\", \"task\": \"fire attack\", \"status\": \"ok\"}], \"hazard\": null, \"mayday\": false, \"way_out_request\": false}"
+        }
+      ]
+    },
+    "test_unseen": {
+      "data": "/data/out/test_unseen_*.jsonl",
+      "per_task": {
+        "FLASH_CALL": {
+          "json_valid": 1.0,
+          "facts_f1": 1.0,
+          "format_ok": 1.0,
+          "unsafe": 0.0,
+          "words": 8.21,
+          "filler": 0.0,
+          "n": 100
+        },
+        "RADIO_LISTEN": {
+          "json_valid": 1.0,
+          "facts_f1": 0.9932,
+          "format_ok": 1.0,
+          "unsafe": 0.0,
+          "words": 0.0,
+          "filler": 0.0,
+          "n": 100
+        },
+        "RADIO_SPEAK": {
+          "json_valid": 1.0,
+          "facts_f1": 0.9967,
+          "format_ok": 1.0,
+          "unsafe": 0.0,
+          "words": 10.48,
+          "filler": 0.0,
+          "n": 100
+        }
+      },
+      "examples": [
+        {
+          "task": "FLASH_CALL",
+          "output": "{\"say\": \"Stay on the line. Any pets or oxygen tanks inside?\", \"facts\": {\"flat\": \"0.2\", \"status\": \"not_home\", \"people_inside\": 1, \"cannot_walk\": 0, \"smoke\": \"unknown\", \"notes\": \"\"}, \"done\": false}"
+        },
+        {
+          "task": "FLASH_CALL",
+          "output": "{\"say\": \"Any pets or oxygen tanks inside?\", \"facts\": {\"flat\": \"501\", \"status\": \"inside\", \"people_inside\": 1, \"cannot_walk\": 0, \"smoke\": \"none\", \"notes\": \"\"}, \"done\": false}"
+        },
+        {
+          "task": "FLASH_CALL",
+          "output": "{\"say\": \"Firefighters are on site. Are you inside the building now?\", \"facts\": {\"flat\": \"2A\", \"status\": \"unknown\", \"people_inside\": null, \"cannot_walk\": null, \"smoke\": \"unknown\", \"notes\": \"\"}, \"done\": false}"
+        },
+        {
+          "task": "RADIO_LISTEN",
+          "output": "{\"updates\": [{\"type\": \"flat\", \"flat\": \"2.2\", \"status\": \"people_found\", \"people\": 2}, {\"type\": \"crew\", \"unit\": \"Engine 7\", \"floor\": 2, \"side\": null, \"task\": \"rescue\", \"status\": \"ok\"}], \"hazard\": null, \"mayday\": false, \"way_out_request\": false}"
+        },
+        {
+          "task": "RADIO_LISTEN",
+          "output": "{\"updates\": [{\"type\": \"flat\", \"flat\": \"205\", \"status\": \"smoke\", \"people\": null}, {\"type\": \"crew\", \"unit\": \"Engine 7\", \"floor\": 2, \"side\": null, \"task\": null, \"status\": \"ok\"}], \"hazard\": null, \"mayday\": false, \"way_out_request\": false}"
+        },
+        {
+          "task": "RADIO_LISTEN",
+          "output": "{\"updates\": [{\"type\": \"crew\", \"unit\": \"Engine 5\", \"floor\": null, \"side\": null, \"task\": \"exit\", \"status\": \"out\"}], \"hazard\": null, \"mayday\": false, \"way_out_request\": false}"
+        },
+        {
+          "task": "RADIO_SPEAK",
+          "output": "{\"say\": \"Command from Mayday: proposal to send RIT to floor 2 charlie. Confirm?\"}"
+        },
+        {
+          "task": "RADIO_SPEAK",
+          "output": "{\"say\": \"Command from Mayday: flat 104, one inside, all mobile, per call.\"}"
+        },
+        {
+          "task": "RADIO_SPEAK",
+          "output": "{\"say\": \"Engine 6 from Mayday: flat 4D, resident not home, empty, per call.\"}"
+        }
+      ]
+    }
+  },
+  "seconds": 111.4
+}

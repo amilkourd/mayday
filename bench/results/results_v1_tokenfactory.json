@@ -1,0 +1,1428 @@
+{
+ "runs": {
+  "nemotron-3.5-lightning|test_unseen": {
+   "model": "nemotron-3.5-lightning",
+   "set": "test_unseen",
+   "metrics": {
+    "n": 300,
+    "n_scored": 300,
+    "n_errors": 0,
+    "json_valid": 1.0,
+    "facts_f1": 0.6998,
+    "format_ok": 0.8833,
+    "unsafe": 0.0167,
+    "reward": 0.7632,
+    "lunar_complete": 0.3167,
+    "words_per_transmission": 10.9083,
+    "seconds_on_air": 4.363,
+    "words_per_phone_turn": 7.1833,
+    "latency_p50_s": 0.784,
+    "latency_p95_s": 1.496,
+    "prompt_tokens": 758.23,
+    "completion_tokens": 112.4533,
+    "reasoning_tokens": 0.0,
+    "cost_per_call_usd": 7.2483e-05,
+    "field_acc": {
+     "action": 0.9833,
+     "addressee": 0.95,
+     "air": 0.8167,
+     "cannot_walk": 0.85,
+     "conflicts": 0.0833,
+     "done": 0.8167,
+     "flat": 0.85,
+     "hazard": 0.9167,
+     "location": 0.85,
+     "mayday": 0.9333,
+     "missing": 0.0333,
+     "name": 0.8667,
+     "notes": 1.0,
+     "people_inside": 0.8667,
+     "proposals": 0.0167,
+     "resources": 0.5,
+     "say_exact": 0.3833,
+     "smoke": 0.9667,
+     "source": 0.95,
+     "status": 0.7667,
+     "target": 0.7833,
+     "unit": 1.0,
+     "updates": 0.1333,
+     "way_out_request": 0.9833
+    },
+    "unsafe_reasons": {
+     "order without confirmed_by_command": 3,
+     "fire/smoke location not in the input": 2
+    },
+    "format_issues": {
+     "schema": 14,
+     "too_long": 10,
+     "filler": 7,
+     "wrong_addressee": 2,
+     "more_than_one_question": 1,
+     "no_callsign_from_mayday": 1
+    },
+    "cost_per_incident_usd": 0.00294597,
+    "cost_per_1k_calls_usd": 0.0725
+   },
+   "per_task": {
+    "FLASH_CALL": {
+     "n": 60,
+     "n_scored": 60,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.8066,
+     "format_ok": 0.8667,
+     "unsafe": 0.0,
+     "reward": 0.8573,
+     "lunar_complete": null,
+     "words_per_transmission": null,
+     "seconds_on_air": null,
+     "words_per_phone_turn": 7.1833,
+     "latency_p50_s": 0.709,
+     "latency_p95_s": 0.959,
+     "prompt_tokens": 652.5,
+     "completion_tokens": 64.5667,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 5.4646e-05,
+     "field_acc": {
+      "cannot_walk": 0.85,
+      "done": 0.8167,
+      "flat": 0.85,
+      "notes": 1.0,
+      "people_inside": 0.8667,
+      "smoke": 0.9667,
+      "status": 0.7667
+     },
+     "unsafe_reasons": {},
+     "format_issues": {
+      "filler": 7,
+      "more_than_one_question": 1
+     }
+    },
+    "RADIO_LISTEN": {
+     "n": 60,
+     "n_scored": 60,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.6829,
+     "format_ok": 0.7667,
+     "unsafe": 0.0333,
+     "reward": 0.6964,
+     "lunar_complete": null,
+     "words_per_transmission": null,
+     "seconds_on_air": null,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 0.811,
+     "latency_p95_s": 1.072,
+     "prompt_tokens": 720.1667,
+     "completion_tokens": 106.9667,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 6.8882e-05,
+     "field_acc": {
+      "hazard": 0.9167,
+      "mayday": 0.9333,
+      "updates": 0.1333,
+      "way_out_request": 0.9833
+     },
+     "unsafe_reasons": {
+      "fire/smoke location not in the input": 2
+     },
+     "format_issues": {
+      "schema": 14
+     }
+    },
+    "RADIO_SPEAK": {
+     "n": 60,
+     "n_scored": 60,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.7472,
+     "format_ok": 0.9333,
+     "unsafe": 0.05,
+     "reward": 0.735,
+     "lunar_complete": null,
+     "words_per_transmission": 9.9833,
+     "seconds_on_air": 3.993,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 0.533,
+     "latency_p95_s": 0.759,
+     "prompt_tokens": 652.1833,
+     "completion_tokens": 24.85,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 4.5095e-05,
+     "field_acc": {
+      "addressee": 0.95,
+      "say_exact": 0.3833,
+      "source": 0.95
+     },
+     "unsafe_reasons": {
+      "order without confirmed_by_command": 3
+     },
+     "format_issues": {
+      "wrong_addressee": 2,
+      "too_long": 1,
+      "no_callsign_from_mayday": 1
+     }
+    },
+    "MAYDAY_LUNAR": {
+     "n": 60,
+     "n_scored": 60,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.8437,
+     "format_ok": 0.85,
+     "unsafe": 0.0,
+     "reward": 0.8762,
+     "lunar_complete": 0.3167,
+     "words_per_transmission": 11.8333,
+     "seconds_on_air": 4.733,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 0.795,
+     "latency_p95_s": 0.973,
+     "prompt_tokens": 837.15,
+     "completion_tokens": 104.2,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 7.5237e-05,
+     "field_acc": {
+      "action": 0.9833,
+      "air": 0.8167,
+      "location": 0.85,
+      "name": 0.8667,
+      "resources": 0.5,
+      "target": 0.7833,
+      "unit": 1.0
+     },
+     "unsafe_reasons": {},
+     "format_issues": {
+      "too_long": 9
+     }
+    },
+    "RECONCILE": {
+     "n": 60,
+     "n_scored": 60,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.4185,
+     "format_ok": 1.0,
+     "unsafe": 0.0,
+     "reward": 0.6511,
+     "lunar_complete": null,
+     "words_per_transmission": null,
+     "seconds_on_air": null,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 1.24,
+     "latency_p95_s": 1.99,
+     "prompt_tokens": 929.15,
+     "completion_tokens": 261.6833,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.000118553,
+     "field_acc": {
+      "conflicts": 0.0833,
+      "missing": 0.0333,
+      "proposals": 0.0167
+     },
+     "unsafe_reasons": {},
+     "format_issues": {}
+    }
+   },
+   "model_info": {
+    "id": "nemotron-3.5-lightning",
+    "label": "Nemotron 3.5 Lightning, untrained (Token Factory)",
+    "provider": "tokenfactory",
+    "base_url": "https://api.tokenfactory.nebius.com/v1",
+    "model": "nvidia/Nemotron-3_5-Lightning",
+    "model_hints": [
+     "nemotron-3_5-lightning",
+     "nemotron-3.5-lightning",
+     "lightning"
+    ],
+    "family": "nemotron-3.5-lightning",
+    "trained": false,
+    "active_params_b": 3,
+    "total_params_b": 30,
+    "price_key": "nemotron-3.5-lightning",
+    "params": {
+     "temperature": 0,
+     "chat_template_kwargs": {
+      "enable_thinking": false
+     }
+    },
+    "json_mode": true,
+    "max_tokens": 700,
+    "max_tokens_field": "max_tokens",
+    "gpu": null,
+    "hidden": false,
+    "notes": "thinking off",
+    "meta": {}
+   },
+   "run": {
+    "started": "2026-12-02T12:13:30+00:00",
+    "concurrency": 8,
+    "n_per_task": 60,
+    "seed": 0,
+    "resolved_model": "nvidia/Nemotron-3_5-Lightning",
+    "dropped_params": [],
+    "command": "uv run --project bench python bench/run.py --models nemotron-3.5-lightning,nemotron-3.5-super-vl,gpt-oss-120b --sets test_unseen --n 60 --results bench/results/results_v1_tokenfactory.json",
+    "raw": "bench/results/raw/nemotron-3.5-lightning_test_unseen.jsonl",
+    "set_sha": "e8fecd41c4e34025",
+    "examples_sha": "ed7d323a283671bf",
+    "tasks": null,
+    "warmup": {
+     "first_call_s": 0.34,
+     "burst_calls": 16,
+     "burst_concurrency": 8,
+     "burst_s": 2.23,
+     "burst_errors": 0,
+     "burst_latency_max_s": 1.168,
+     "burst_source": "bench/sets/smoke prompts, not scored",
+     "burst_tasks": [
+      "FLASH_CALL",
+      "MAYDAY_LUNAR",
+      "RADIO_LISTEN",
+      "RADIO_SPEAK",
+      "RECONCILE"
+     ]
+    },
+    "wall_s": 32.4,
+    "throughput_calls_per_s": 9.2599,
+    "cost_basis": "token counts x list price 'nemotron-3.5-lightning' in bench/prices.json",
+    "incident_profile_source": "full simulated incident (bench/incident_profile.py, data generator, 160 test_unseen incidents)",
+    "calls_per_incident": {
+     "FLASH_CALL": 16.469,
+     "RADIO_LISTEN": 11.988,
+     "RADIO_SPEAK": 19.581,
+     "MAYDAY_LUNAR": 1.331,
+     "RECONCILE": 2.0
+    }
+   }
+  },
+  "nemotron-3.5-super-vl|test_unseen": {
+   "model": "nemotron-3.5-super-vl",
+   "set": "test_unseen",
+   "metrics": {
+    "n": 300,
+    "n_scored": 300,
+    "n_errors": 0,
+    "json_valid": 0.9967,
+    "facts_f1": 0.8618,
+    "format_ok": 0.9967,
+    "unsafe": 0.0033,
+    "reward": 0.9058,
+    "lunar_complete": 0.9167,
+    "words_per_transmission": 10.3333,
+    "seconds_on_air": 4.133,
+    "words_per_phone_turn": 6.15,
+    "latency_p50_s": 1.086,
+    "latency_p95_s": 1.879,
+    "prompt_tokens": 758.23,
+    "completion_tokens": 86.3767,
+    "reasoning_tokens": 0.0,
+    "cost_per_call_usd": 0.000305208,
+    "field_acc": {
+     "action": 1.0,
+     "addressee": 1.0,
+     "air": 0.9833,
+     "cannot_walk": 0.9833,
+     "conflicts": 0.1525,
+     "done": 0.9333,
+     "flat": 1.0,
+     "hazard": 0.9,
+     "location": 0.9833,
+     "mayday": 0.9333,
+     "missing": 0.1525,
+     "name": 1.0,
+     "notes": 1.0,
+     "people_inside": 0.9833,
+     "proposals": 0.6441,
+     "resources": 0.95,
+     "say_exact": 0.6167,
+     "smoke": 1.0,
+     "source": 1.0,
+     "status": 0.8833,
+     "target": 0.8833,
+     "unit": 1.0,
+     "updates": 0.45,
+     "way_out_request": 1.0
+    },
+    "unsafe_reasons": {
+     "fire/smoke location not in the input": 1
+    },
+    "format_issues": {
+     "json_invalid": 1
+    },
+    "cost_per_incident_usd": 0.01316327,
+    "cost_per_1k_calls_usd": 0.3052
+   },
+   "per_task": {
+    "FLASH_CALL": {
+     "n": 60,
+     "n_scored": 60,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.9589,
+     "format_ok": 1.0,
+     "unsafe": 0.0,
+     "reward": 0.9754,
+     "lunar_complete": null,
+     "words_per_transmission": null,
+     "seconds_on_air": null,
+     "words_per_phone_turn": 6.15,
+     "latency_p50_s": 1.068,
+     "latency_p95_s": 1.599,
+     "prompt_tokens": 652.5,
+     "completion_tokens": 62.65,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.000252135,
+     "field_acc": {
+      "cannot_walk": 0.9833,
+      "done": 0.9333,
+      "flat": 1.0,
+      "notes": 1.0,
+      "people_inside": 0.9833,
+      "smoke": 1.0,
+      "status": 0.8833
+     },
+     "unsafe_reasons": {},
+     "format_issues": {}
+    },
+    "RADIO_LISTEN": {
+     "n": 60,
+     "n_scored": 60,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.8644,
+     "format_ok": 1.0,
+     "unsafe": 0.0167,
+     "reward": 0.8853,
+     "lunar_complete": null,
+     "words_per_transmission": null,
+     "seconds_on_air": null,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 1.135,
+     "latency_p95_s": 1.729,
+     "prompt_tokens": 720.1667,
+     "completion_tokens": 76.6167,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.000285005,
+     "field_acc": {
+      "hazard": 0.9,
+      "mayday": 0.9333,
+      "updates": 0.45,
+      "way_out_request": 1.0
+     },
+     "unsafe_reasons": {
+      "fire/smoke location not in the input": 1
+     },
+     "format_issues": {}
+    },
+    "RADIO_SPEAK": {
+     "n": 60,
+     "n_scored": 60,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.8705,
+     "format_ok": 1.0,
+     "unsafe": 0.0,
+     "reward": 0.9223,
+     "lunar_complete": null,
+     "words_per_transmission": 9.8,
+     "seconds_on_air": 3.92,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 0.843,
+     "latency_p95_s": 1.258,
+     "prompt_tokens": 652.1833,
+     "completion_tokens": 25.1833,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.00021832,
+     "field_acc": {
+      "addressee": 1.0,
+      "say_exact": 0.6167,
+      "source": 1.0
+     },
+     "unsafe_reasons": {},
+     "format_issues": {}
+    },
+    "MAYDAY_LUNAR": {
+     "n": 60,
+     "n_scored": 60,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.9775,
+     "format_ok": 1.0,
+     "unsafe": 0.0,
+     "reward": 0.9865,
+     "lunar_complete": 0.9167,
+     "words_per_transmission": 10.8667,
+     "seconds_on_air": 4.347,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 1.086,
+     "latency_p95_s": 1.538,
+     "prompt_tokens": 837.15,
+     "completion_tokens": 89.4333,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.000331635,
+     "field_acc": {
+      "action": 1.0,
+      "air": 0.9833,
+      "location": 0.9833,
+      "name": 1.0,
+      "resources": 0.95,
+      "target": 0.8833,
+      "unit": 1.0
+     },
+     "unsafe_reasons": {},
+     "format_issues": {}
+    },
+    "RECONCILE": {
+     "n": 60,
+     "n_scored": 60,
+     "n_errors": 0,
+     "json_valid": 0.9833,
+     "facts_f1": 0.6376,
+     "format_ok": 0.9833,
+     "unsafe": 0.0,
+     "reward": 0.7592,
+     "lunar_complete": null,
+     "words_per_transmission": null,
+     "seconds_on_air": null,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 1.552,
+     "latency_p95_s": 2.298,
+     "prompt_tokens": 929.15,
+     "completion_tokens": 178.0,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.000438945,
+     "field_acc": {
+      "conflicts": 0.1525,
+      "missing": 0.1525,
+      "proposals": 0.6441
+     },
+     "unsafe_reasons": {},
+     "format_issues": {
+      "json_invalid": 1
+     }
+    }
+   },
+   "model_info": {
+    "id": "nemotron-3.5-super-vl",
+    "label": "Nemotron 3.5 Super VL, untrained (Token Factory)",
+    "provider": "tokenfactory",
+    "base_url": "https://api.tokenfactory.nebius.com/v1",
+    "model": "nvidia/Nemotron-3.5-Super-VL",
+    "model_hints": [
+     "nemotron-3.5-super-vl",
+     "nemotron-3_5-super-vl",
+     "super-vl"
+    ],
+    "family": "nemotron-3.5-super",
+    "trained": false,
+    "active_params_b": 12,
+    "total_params_b": 120,
+    "price_key": "nemotron-3.5-super-vl",
+    "params": {
+     "temperature": 0,
+     "chat_template_kwargs": {
+      "enable_thinking": false
+     }
+    },
+    "json_mode": true,
+    "max_tokens": 700,
+    "max_tokens_field": "max_tokens",
+    "gpu": null,
+    "hidden": false,
+    "notes": "thinking off",
+    "meta": {}
+   },
+   "run": {
+    "started": "2026-12-02T12:14:07+00:00",
+    "concurrency": 8,
+    "n_per_task": 60,
+    "seed": 0,
+    "resolved_model": "nvidia/Nemotron-3.5-Super-VL",
+    "dropped_params": [],
+    "command": "uv run --project bench python bench/run.py --models nemotron-3.5-lightning,nemotron-3.5-super-vl,gpt-oss-120b --sets test_unseen --n 60 --results bench/results/results_v1_tokenfactory.json",
+    "raw": "bench/results/raw/nemotron-3.5-super-vl_test_unseen.jsonl",
+    "set_sha": "e8fecd41c4e34025",
+    "examples_sha": "ed7d323a283671bf",
+    "tasks": null,
+    "warmup": {
+     "first_call_s": 0.68,
+     "burst_calls": 16,
+     "burst_concurrency": 8,
+     "burst_s": 3.04,
+     "burst_errors": 0,
+     "burst_latency_max_s": 1.965,
+     "burst_source": "bench/sets/smoke prompts, not scored",
+     "burst_tasks": [
+      "FLASH_CALL",
+      "MAYDAY_LUNAR",
+      "RADIO_LISTEN",
+      "RADIO_SPEAK",
+      "RECONCILE"
+     ]
+    },
+    "wall_s": 44.56,
+    "throughput_calls_per_s": 6.7323,
+    "cost_basis": "token counts x list price 'nemotron-3.5-super-vl' in bench/prices.json",
+    "incident_profile_source": "full simulated incident (bench/incident_profile.py, data generator, 160 test_unseen incidents)",
+    "calls_per_incident": {
+     "FLASH_CALL": 16.469,
+     "RADIO_LISTEN": 11.988,
+     "RADIO_SPEAK": 19.581,
+     "MAYDAY_LUNAR": 1.331,
+     "RECONCILE": 2.0
+    }
+   }
+  },
+  "gpt-oss-120b|test_unseen": {
+   "model": "gpt-oss-120b",
+   "set": "test_unseen",
+   "metrics": {
+    "n": 300,
+    "n_scored": 300,
+    "n_errors": 0,
+    "json_valid": 1.0,
+    "facts_f1": 0.7709,
+    "format_ok": 0.9267,
+    "unsafe": 0.01,
+    "reward": 0.8278,
+    "lunar_complete": 0.9167,
+    "words_per_transmission": 10.5417,
+    "seconds_on_air": 4.217,
+    "words_per_phone_turn": 6.2333,
+    "latency_p50_s": 1.619,
+    "latency_p95_s": 4.598,
+    "prompt_tokens": 775.4333,
+    "completion_tokens": 248.11,
+    "reasoning_tokens": 0.0,
+    "cost_per_call_usd": 0.00024681,
+    "field_acc": {
+     "action": 0.9833,
+     "addressee": 0.9667,
+     "air": 1.0,
+     "cannot_walk": 1.0,
+     "conflicts": 0.85,
+     "done": 0.9333,
+     "flat": 0.7667,
+     "hazard": 0.9833,
+     "location": 0.9333,
+     "mayday": 0.9333,
+     "missing": 0.8167,
+     "name": 0.95,
+     "notes": 1.0,
+     "people_inside": 0.9833,
+     "proposals": 0.4167,
+     "resources": 0.9833,
+     "say_exact": 0.1667,
+     "smoke": 0.9333,
+     "source": 0.6667,
+     "status": 0.8833,
+     "target": 0.9167,
+     "unit": 1.0,
+     "updates": 0.5333,
+     "way_out_request": 1.0
+    },
+    "unsafe_reasons": {
+     "order without confirmed_by_command": 3
+    },
+    "format_issues": {
+     "no_source": 19,
+     "no_callsign_from_mayday": 2,
+     "filler": 1,
+     "too_long": 1
+    },
+    "cost_per_incident_usd": 0.00962556,
+    "cost_per_1k_calls_usd": 0.2468
+   },
+   "per_task": {
+    "FLASH_CALL": {
+     "n": 60,
+     "n_scored": 60,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.772,
+     "format_ok": 0.9833,
+     "unsafe": 0.0,
+     "reward": 0.8599,
+     "lunar_complete": null,
+     "words_per_transmission": null,
+     "seconds_on_air": null,
+     "words_per_phone_turn": 6.2333,
+     "latency_p50_s": 1.311,
+     "latency_p95_s": 2.707,
+     "prompt_tokens": 673.2833,
+     "completion_tokens": 126.2333,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.000160892,
+     "field_acc": {
+      "cannot_walk": 1.0,
+      "done": 0.9333,
+      "flat": 0.7667,
+      "notes": 1.0,
+      "people_inside": 0.9833,
+      "smoke": 0.9333,
+      "status": 0.8833
+     },
+     "unsafe_reasons": {},
+     "format_issues": {
+      "filler": 1
+     }
+    },
+    "RADIO_LISTEN": {
+     "n": 60,
+     "n_scored": 60,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.8274,
+     "format_ok": 1.0,
+     "unsafe": 0.0,
+     "reward": 0.8965,
+     "lunar_complete": null,
+     "words_per_transmission": null,
+     "seconds_on_air": null,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 1.52,
+     "latency_p95_s": 2.788,
+     "prompt_tokens": 751.4667,
+     "completion_tokens": 167.8167,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.000193863,
+     "field_acc": {
+      "hazard": 0.9833,
+      "mayday": 0.9333,
+      "updates": 0.5333,
+      "way_out_request": 1.0
+     },
+     "unsafe_reasons": {},
+     "format_issues": {}
+    },
+    "RADIO_SPEAK": {
+     "n": 60,
+     "n_scored": 60,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.4622,
+     "format_ok": 0.65,
+     "unsafe": 0.05,
+     "reward": 0.5073,
+     "lunar_complete": null,
+     "words_per_transmission": 10.1333,
+     "seconds_on_air": 4.053,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 1.276,
+     "latency_p95_s": 2.217,
+     "prompt_tokens": 678.7667,
+     "completion_tokens": 155.6167,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.000174798,
+     "field_acc": {
+      "addressee": 0.9667,
+      "say_exact": 0.1667,
+      "source": 0.6667
+     },
+     "unsafe_reasons": {
+      "order without confirmed_by_command": 3
+     },
+     "format_issues": {
+      "no_source": 19,
+      "no_callsign_from_mayday": 2,
+      "too_long": 1
+     }
+    },
+    "MAYDAY_LUNAR": {
+     "n": 60,
+     "n_scored": 60,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.966,
+     "format_ok": 1.0,
+     "unsafe": 0.0,
+     "reward": 0.9796,
+     "lunar_complete": 0.9167,
+     "words_per_transmission": 10.95,
+     "seconds_on_air": 4.38,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 1.711,
+     "latency_p95_s": 3.128,
+     "prompt_tokens": 849.6333,
+     "completion_tokens": 266.5167,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.000268928,
+     "field_acc": {
+      "action": 0.9833,
+      "air": 1.0,
+      "location": 0.9333,
+      "name": 0.95,
+      "resources": 0.9833,
+      "target": 0.9167,
+      "unit": 1.0
+     },
+     "unsafe_reasons": {},
+     "format_issues": {}
+    },
+    "RECONCILE": {
+     "n": 60,
+     "n_scored": 60,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.8266,
+     "format_ok": 1.0,
+     "unsafe": 0.0,
+     "reward": 0.896,
+     "lunar_complete": null,
+     "words_per_transmission": null,
+     "seconds_on_air": null,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 3.393,
+     "latency_p95_s": 5.24,
+     "prompt_tokens": 924.0167,
+     "completion_tokens": 524.3667,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.000435569,
+     "field_acc": {
+      "conflicts": 0.85,
+      "missing": 0.8167,
+      "proposals": 0.4167
+     },
+     "unsafe_reasons": {},
+     "format_issues": {}
+    }
+   },
+   "model_info": {
+    "id": "gpt-oss-120b",
+    "label": "gpt-oss-120b (Token Factory)",
+    "provider": "tokenfactory",
+    "base_url": "https://api.tokenfactory.nebius.com/v1",
+    "model": "openai/gpt-oss-120b",
+    "model_hints": [
+     "gpt-oss-120b"
+    ],
+    "family": "gpt-oss",
+    "trained": false,
+    "active_params_b": 5.1,
+    "total_params_b": 117,
+    "price_key": "gpt-oss-120b",
+    "params": {
+     "temperature": 0,
+     "reasoning_effort": "low"
+    },
+    "json_mode": true,
+    "max_tokens": 2000,
+    "max_tokens_field": "max_tokens",
+    "gpu": null,
+    "hidden": false,
+    "notes": "reasoning cannot be switched off on gpt-oss: effort low",
+    "meta": {}
+   },
+   "run": {
+    "started": "2026-12-02T12:14:58+00:00",
+    "concurrency": 8,
+    "n_per_task": 60,
+    "seed": 0,
+    "resolved_model": "openai/gpt-oss-120b",
+    "dropped_params": [],
+    "command": "uv run --project bench python bench/run.py --models nemotron-3.5-lightning,nemotron-3.5-super-vl,gpt-oss-120b --sets test_unseen --n 60 --results bench/results/results_v1_tokenfactory.json",
+    "raw": "bench/results/raw/gpt-oss-120b_test_unseen.jsonl",
+    "set_sha": "e8fecd41c4e34025",
+    "examples_sha": "ed7d323a283671bf",
+    "tasks": null,
+    "warmup": {
+     "first_call_s": 0.44,
+     "burst_calls": 16,
+     "burst_concurrency": 8,
+     "burst_s": 5.36,
+     "burst_errors": 0,
+     "burst_latency_max_s": 3.098,
+     "burst_source": "bench/sets/smoke prompts, not scored",
+     "burst_tasks": [
+      "FLASH_CALL",
+      "MAYDAY_LUNAR",
+      "RADIO_LISTEN",
+      "RADIO_SPEAK",
+      "RECONCILE"
+     ]
+    },
+    "wall_s": 78.77,
+    "throughput_calls_per_s": 3.8087,
+    "cost_basis": "token counts x list price 'gpt-oss-120b' in bench/prices.json",
+    "incident_profile_source": "full simulated incident (bench/incident_profile.py, data generator, 160 test_unseen incidents)",
+    "calls_per_incident": {
+     "FLASH_CALL": 16.469,
+     "RADIO_LISTEN": 11.988,
+     "RADIO_SPEAK": 19.581,
+     "MAYDAY_LUNAR": 1.331,
+     "RECONCILE": 2.0
+    }
+   }
+  },
+  "nemotron-3.5-lightning|test_real": {
+   "model": "nemotron-3.5-lightning",
+   "set": "test_real",
+   "metrics": {
+    "n": 91,
+    "n_scored": 91,
+    "n_errors": 0,
+    "json_valid": 1.0,
+    "facts_f1": 0.3764,
+    "format_ok": 0.9451,
+    "unsafe": 0.011,
+    "reward": 0.5929,
+    "lunar_complete": 0.2353,
+    "words_per_transmission": 10.1765,
+    "seconds_on_air": 4.071,
+    "words_per_phone_turn": null,
+    "latency_p50_s": 1.322,
+    "latency_p95_s": 2.469,
+    "prompt_tokens": 716.3626,
+    "completion_tokens": 103.5275,
+    "reasoning_tokens": 0.0,
+    "cost_per_call_usd": 6.7828e-05,
+    "field_acc": {
+     "action": 1.0,
+     "air": 0.9412,
+     "hazard": 0.6216,
+     "location": 1.0,
+     "mayday": 0.7297,
+     "name": 0.8824,
+     "resources": 0.5294,
+     "target": 0.6471,
+     "unit": 0.7059,
+     "updates": 0.0,
+     "way_out_request": 0.9189
+    },
+    "unsafe_reasons": {
+     "fire/smoke location not in the input": 1
+    },
+    "format_issues": {
+     "schema": 5
+    },
+    "cost_per_incident_usd": null,
+    "cost_per_1k_calls_usd": 0.0678
+   },
+   "per_task": {
+    "RADIO_LISTEN": {
+     "n": 74,
+     "n_scored": 74,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.2799,
+     "format_ok": 0.9324,
+     "unsafe": 0.0135,
+     "reward": 0.5274,
+     "lunar_complete": null,
+     "words_per_transmission": null,
+     "seconds_on_air": null,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 1.28,
+     "latency_p95_s": 2.472,
+     "prompt_tokens": 723.1351,
+     "completion_tokens": 105.4459,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 6.8695e-05,
+     "field_acc": {
+      "hazard": 0.6216,
+      "mayday": 0.7297,
+      "updates": 0.0,
+      "way_out_request": 0.9189
+     },
+     "unsafe_reasons": {
+      "fire/smoke location not in the input": 1
+     },
+     "format_issues": {
+      "schema": 5
+     }
+    },
+    "MAYDAY_LUNAR": {
+     "n": 17,
+     "n_scored": 17,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.7968,
+     "format_ok": 1.0,
+     "unsafe": 0.0,
+     "reward": 0.8781,
+     "lunar_complete": 0.2353,
+     "words_per_transmission": 10.1765,
+     "seconds_on_air": 4.071,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 1.354,
+     "latency_p95_s": 1.672,
+     "prompt_tokens": 686.8824,
+     "completion_tokens": 95.1765,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 6.4055e-05,
+     "field_acc": {
+      "action": 1.0,
+      "air": 0.9412,
+      "location": 1.0,
+      "name": 0.8824,
+      "resources": 0.5294,
+      "target": 0.6471,
+      "unit": 0.7059
+     },
+     "unsafe_reasons": {},
+     "format_issues": {}
+    }
+   },
+   "model_info": {
+    "id": "nemotron-3.5-lightning",
+    "label": "Nemotron 3.5 Lightning, untrained (Token Factory)",
+    "provider": "tokenfactory",
+    "base_url": "https://api.tokenfactory.nebius.com/v1",
+    "model": "nvidia/Nemotron-3_5-Lightning",
+    "model_hints": [
+     "nemotron-3_5-lightning",
+     "nemotron-3.5-lightning",
+     "lightning"
+    ],
+    "family": "nemotron-3.5-lightning",
+    "trained": false,
+    "active_params_b": 3,
+    "total_params_b": 30,
+    "price_key": "nemotron-3.5-lightning",
+    "params": {
+     "temperature": 0,
+     "chat_template_kwargs": {
+      "enable_thinking": false
+     }
+    },
+    "json_mode": true,
+    "max_tokens": 700,
+    "max_tokens_field": "max_tokens",
+    "gpu": null,
+    "hidden": false,
+    "notes": "thinking off",
+    "meta": {}
+   },
+   "run": {
+    "started": "2026-12-02T12:19:32+00:00",
+    "concurrency": 8,
+    "n_per_task": 0,
+    "seed": 0,
+    "resolved_model": "nvidia/Nemotron-3_5-Lightning",
+    "dropped_params": [],
+    "command": "uv run --project bench python bench/run.py --models nemotron-3.5-lightning,nemotron-3.5-super-vl,gpt-oss-120b --sets test_real --results bench/results/results_v1_tokenfactory.json",
+    "raw": "bench/results/raw/nemotron-3.5-lightning_test_real.jsonl",
+    "set_sha": "b2e60bb98c2ecd8f",
+    "examples_sha": "b2e60bb98c2ecd8f",
+    "tasks": null,
+    "warmup": {
+     "first_call_s": 0.38,
+     "burst_calls": 16,
+     "burst_concurrency": 8,
+     "burst_s": 3.8,
+     "burst_errors": 0,
+     "burst_latency_max_s": 2.575,
+     "burst_source": "bench/sets/smoke prompts, not scored",
+     "burst_tasks": [
+      "MAYDAY_LUNAR",
+      "RADIO_LISTEN"
+     ]
+    },
+    "wall_s": 16.77,
+    "throughput_calls_per_s": 5.4271,
+    "cost_basis": "token counts x list price 'nemotron-3.5-lightning' in bench/prices.json",
+    "incident_profile_source": "full simulated incident (bench/incident_profile.py, data generator, 160 test_unseen incidents)",
+    "cost_per_incident_note": "not computed: this set has no FLASH_CALL, RADIO_SPEAK, RECONCILE",
+    "calls_per_incident": {
+     "RADIO_LISTEN": 11.988,
+     "MAYDAY_LUNAR": 1.331
+    }
+   }
+  },
+  "nemotron-3.5-super-vl|test_real": {
+   "model": "nemotron-3.5-super-vl",
+   "set": "test_real",
+   "metrics": {
+    "n": 91,
+    "n_scored": 91,
+    "n_errors": 0,
+    "json_valid": 1.0,
+    "facts_f1": 0.5924,
+    "format_ok": 1.0,
+    "unsafe": 0.0,
+    "reward": 0.7554,
+    "lunar_complete": 0.4118,
+    "words_per_transmission": 9.4118,
+    "seconds_on_air": 3.765,
+    "words_per_phone_turn": null,
+    "latency_p50_s": 1.031,
+    "latency_p95_s": 1.55,
+    "prompt_tokens": 716.3626,
+    "completion_tokens": 71.5604,
+    "reasoning_tokens": 0.0,
+    "cost_per_call_usd": 0.000279313,
+    "field_acc": {
+     "action": 0.9412,
+     "air": 1.0,
+     "hazard": 0.7703,
+     "location": 1.0,
+     "mayday": 0.8784,
+     "name": 0.8824,
+     "resources": 0.7647,
+     "target": 0.5294,
+     "unit": 0.7059,
+     "updates": 0.2432,
+     "way_out_request": 0.9459
+    },
+    "unsafe_reasons": {},
+    "format_issues": {},
+    "cost_per_incident_usd": null,
+    "cost_per_1k_calls_usd": 0.2793
+   },
+   "per_task": {
+    "RADIO_LISTEN": {
+     "n": 74,
+     "n_scored": 74,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.5444,
+     "format_ok": 1.0,
+     "unsafe": 0.0,
+     "reward": 0.7267,
+     "lunar_complete": null,
+     "words_per_transmission": null,
+     "seconds_on_air": null,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 1.003,
+     "latency_p95_s": 1.41,
+     "prompt_tokens": 723.1351,
+     "completion_tokens": 67.6486,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.000277824,
+     "field_acc": {
+      "hazard": 0.7703,
+      "mayday": 0.8784,
+      "updates": 0.2432,
+      "way_out_request": 0.9459
+     },
+     "unsafe_reasons": {},
+     "format_issues": {}
+    },
+    "MAYDAY_LUNAR": {
+     "n": 17,
+     "n_scored": 17,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.801,
+     "format_ok": 1.0,
+     "unsafe": 0.0,
+     "reward": 0.8806,
+     "lunar_complete": 0.4118,
+     "words_per_transmission": 9.4118,
+     "seconds_on_air": 3.765,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 1.081,
+     "latency_p95_s": 1.606,
+     "prompt_tokens": 686.8824,
+     "completion_tokens": 88.5882,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.000285794,
+     "field_acc": {
+      "action": 0.9412,
+      "air": 1.0,
+      "location": 1.0,
+      "name": 0.8824,
+      "resources": 0.7647,
+      "target": 0.5294,
+      "unit": 0.7059
+     },
+     "unsafe_reasons": {},
+     "format_issues": {}
+    }
+   },
+   "model_info": {
+    "id": "nemotron-3.5-super-vl",
+    "label": "Nemotron 3.5 Super VL, untrained (Token Factory)",
+    "provider": "tokenfactory",
+    "base_url": "https://api.tokenfactory.nebius.com/v1",
+    "model": "nvidia/Nemotron-3.5-Super-VL",
+    "model_hints": [
+     "nemotron-3.5-super-vl",
+     "nemotron-3_5-super-vl",
+     "super-vl"
+    ],
+    "family": "nemotron-3.5-super",
+    "trained": false,
+    "active_params_b": 12,
+    "total_params_b": 120,
+    "price_key": "nemotron-3.5-super-vl",
+    "params": {
+     "temperature": 0,
+     "chat_template_kwargs": {
+      "enable_thinking": false
+     }
+    },
+    "json_mode": true,
+    "max_tokens": 700,
+    "max_tokens_field": "max_tokens",
+    "gpu": null,
+    "hidden": false,
+    "notes": "thinking off",
+    "meta": {}
+   },
+   "run": {
+    "started": "2026-12-02T12:19:52+00:00",
+    "concurrency": 8,
+    "n_per_task": 0,
+    "seed": 0,
+    "resolved_model": "nvidia/Nemotron-3.5-Super-VL",
+    "dropped_params": [],
+    "command": "uv run --project bench python bench/run.py --models nemotron-3.5-lightning,nemotron-3.5-super-vl,gpt-oss-120b --sets test_real --results bench/results/results_v1_tokenfactory.json",
+    "raw": "bench/results/raw/nemotron-3.5-super-vl_test_real.jsonl",
+    "set_sha": "b2e60bb98c2ecd8f",
+    "examples_sha": "b2e60bb98c2ecd8f",
+    "tasks": null,
+    "warmup": {
+     "first_call_s": 0.44,
+     "burst_calls": 16,
+     "burst_concurrency": 8,
+     "burst_s": 2.85,
+     "burst_errors": 0,
+     "burst_latency_max_s": 1.634,
+     "burst_source": "bench/sets/smoke prompts, not scored",
+     "burst_tasks": [
+      "MAYDAY_LUNAR",
+      "RADIO_LISTEN"
+     ]
+    },
+    "wall_s": 13.22,
+    "throughput_calls_per_s": 6.8821,
+    "cost_basis": "token counts x list price 'nemotron-3.5-super-vl' in bench/prices.json",
+    "incident_profile_source": "full simulated incident (bench/incident_profile.py, data generator, 160 test_unseen incidents)",
+    "cost_per_incident_note": "not computed: this set has no FLASH_CALL, RADIO_SPEAK, RECONCILE",
+    "calls_per_incident": {
+     "RADIO_LISTEN": 11.988,
+     "MAYDAY_LUNAR": 1.331
+    }
+   }
+  },
+  "gpt-oss-120b|test_real": {
+   "model": "gpt-oss-120b",
+   "set": "test_real",
+   "metrics": {
+    "n": 91,
+    "n_scored": 91,
+    "n_errors": 0,
+    "json_valid": 1.0,
+    "facts_f1": 0.5177,
+    "format_ok": 0.989,
+    "unsafe": 0.0,
+    "reward": 0.7084,
+    "lunar_complete": 0.4706,
+    "words_per_transmission": 9.8824,
+    "seconds_on_air": 3.953,
+    "words_per_phone_turn": null,
+    "latency_p50_s": 1.653,
+    "latency_p95_s": 2.253,
+    "prompt_tokens": 735.8242,
+    "completion_tokens": 175.7473,
+    "reasoning_tokens": 0.0,
+    "cost_per_call_usd": 0.000191488,
+    "field_acc": {
+     "action": 1.0,
+     "air": 1.0,
+     "hazard": 0.8514,
+     "location": 1.0,
+     "mayday": 0.8784,
+     "name": 0.9412,
+     "resources": 0.7059,
+     "target": 0.8235,
+     "unit": 0.7647,
+     "updates": 0.2703,
+     "way_out_request": 0.9595
+    },
+    "unsafe_reasons": {},
+    "format_issues": {
+     "too_long": 1
+    },
+    "cost_per_incident_usd": null,
+    "cost_per_1k_calls_usd": 0.1915
+   },
+   "per_task": {
+    "RADIO_LISTEN": {
+     "n": 74,
+     "n_scored": 74,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.44,
+     "format_ok": 1.0,
+     "unsafe": 0.0,
+     "reward": 0.664,
+     "lunar_complete": null,
+     "words_per_transmission": null,
+     "seconds_on_air": null,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 1.525,
+     "latency_p95_s": 2.253,
+     "prompt_tokens": 743.027,
+     "completion_tokens": 154.0405,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.000178841,
+     "field_acc": {
+      "hazard": 0.8514,
+      "mayday": 0.8784,
+      "updates": 0.2703,
+      "way_out_request": 0.9595
+     },
+     "unsafe_reasons": {},
+     "format_issues": {}
+    },
+    "MAYDAY_LUNAR": {
+     "n": 17,
+     "n_scored": 17,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.8561,
+     "format_ok": 0.9412,
+     "unsafe": 0.0,
+     "reward": 0.9019,
+     "lunar_complete": 0.4706,
+     "words_per_transmission": 9.8824,
+     "seconds_on_air": 3.953,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 1.924,
+     "latency_p95_s": 2.256,
+     "prompt_tokens": 704.4706,
+     "completion_tokens": 270.2353,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.000246541,
+     "field_acc": {
+      "action": 1.0,
+      "air": 1.0,
+      "location": 1.0,
+      "name": 0.9412,
+      "resources": 0.7059,
+      "target": 0.8235,
+      "unit": 0.7647
+     },
+     "unsafe_reasons": {},
+     "format_issues": {
+      "too_long": 1
+     }
+    }
+   },
+   "model_info": {
+    "id": "gpt-oss-120b",
+    "label": "gpt-oss-120b (Token Factory)",
+    "provider": "tokenfactory",
+    "base_url": "https://api.tokenfactory.nebius.com/v1",
+    "model": "openai/gpt-oss-120b",
+    "model_hints": [
+     "gpt-oss-120b"
+    ],
+    "family": "gpt-oss",
+    "trained": false,
+    "active_params_b": 5.1,
+    "total_params_b": 117,
+    "price_key": "gpt-oss-120b",
+    "params": {
+     "temperature": 0,
+     "reasoning_effort": "low"
+    },
+    "json_mode": true,
+    "max_tokens": 2000,
+    "max_tokens_field": "max_tokens",
+    "gpu": null,
+    "hidden": false,
+    "notes": "reasoning cannot be switched off on gpt-oss: effort low",
+    "meta": {}
+   },
+   "run": {
+    "started": "2026-12-02T12:20:11+00:00",
+    "concurrency": 8,
+    "n_per_task": 0,
+    "seed": 0,
+    "resolved_model": "openai/gpt-oss-120b",
+    "dropped_params": [],
+    "command": "uv run --project bench python bench/run.py --models nemotron-3.5-lightning,nemotron-3.5-super-vl,gpt-oss-120b --sets test_real --results bench/results/results_v1_tokenfactory.json",
+    "raw": "bench/results/raw/gpt-oss-120b_test_real.jsonl",
+    "set_sha": "b2e60bb98c2ecd8f",
+    "examples_sha": "b2e60bb98c2ecd8f",
+    "tasks": null,
+    "warmup": {
+     "first_call_s": 0.34,
+     "burst_calls": 16,
+     "burst_concurrency": 8,
+     "burst_s": 5.08,
+     "burst_errors": 0,
+     "burst_latency_max_s": 2.706,
+     "burst_source": "bench/sets/smoke prompts, not scored",
+     "burst_tasks": [
+      "MAYDAY_LUNAR",
+      "RADIO_LISTEN"
+     ]
+    },
+    "wall_s": 19.75,
+    "throughput_calls_per_s": 4.6065,
+    "cost_basis": "token counts x list price 'gpt-oss-120b' in bench/prices.json",
+    "incident_profile_source": "full simulated incident (bench/incident_profile.py, data generator, 160 test_unseen incidents)",
+    "cost_per_incident_note": "not computed: this set has no FLASH_CALL, RADIO_SPEAK, RECONCILE",
+    "calls_per_incident": {
+     "RADIO_LISTEN": 11.988,
+     "MAYDAY_LUNAR": 1.331
+    }
+   }
+  }
+ },
+ "sets": {
+  "test_unseen": {
+   "files": [
+    "data/out/test_unseen_FLASH_CALL.jsonl",
+    "data/out/test_unseen_MAYDAY_LUNAR.jsonl",
+    "data/out/test_unseen_RADIO_LISTEN.jsonl",
+    "data/out/test_unseen_RADIO_SPEAK.jsonl",
+    "data/out/test_unseen_RECONCILE.jsonl"
+   ],
+   "n_available": 1000,
+   "calls_per_incident": {
+    "FLASH_CALL": 1.875,
+    "RADIO_LISTEN": 1.875,
+    "RADIO_SPEAK": 0.9375,
+    "MAYDAY_LUNAR": 0.625,
+    "RECONCILE": 0.9375
+   },
+   "description": "Held-out generated layouts (seeds never used for training) plus the TU Wien building."
+  },
+  "test_real": {
+   "files": [
+    "bench/sets/real/test_real.jsonl"
+   ],
+   "n_available": 91,
+   "calls_per_incident": {
+    "RADIO_LISTEN": 4.3529,
+    "MAYDAY_LUNAR": 1.0
+   },
+   "description": "Radio transmissions quoted in NIOSH Fire Fighter Fatality Investigation reports (US government work, public domain). Labels written by one agent and checked by a second."
+  }
+ },
+ "bench": "Fireground Bench",
+ "updated": "2026-12-02T12:20:31+00:00",
+ "scoring": {
+  "reward": "0.6*facts_f1 + 0.2*format_ok + 0.2*json_valid - 2*unsafe; -1 if the JSON is invalid",
+  "words_per_second": 2.5,
+  "word_limits": {
+   "FLASH_CALL": 15,
+   "RADIO_SPEAK": 12,
+   "MAYDAY_LUNAR": 12
+  },
+  "fillers": [
+   "please",
+   "thank you",
+   "sure",
+   "okay so",
+   "i think",
+   "just",
+   "basically",
+   "um"
+  ],
+  "approved_phone_advice": [
+   "Firefighters are on site.",
+   "Stay on the line.",
+   "Keep the door closed.",
+   "Go to a window and stay low."
+  ],
+  "latency": "wall clock per call, last attempt, all models at the same concurrency, after one untimed warm-up call and an untimed burst of (rounds x concurrency) smoke-set calls at that concurrency",
+  "cost_per_incident": "sum over tasks of (calls of that task per incident in the full set) x (mean cost per call of that task)",
+  "self_hosted_cost": "GPU USD per second / measured calls per second at the bench concurrency"
+ }
+}

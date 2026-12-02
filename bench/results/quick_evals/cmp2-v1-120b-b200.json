@@ -1,0 +1,86 @@
+{
+  "model": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+  "adapter": "/ckpt/seraph120b-lora-v1/adapter",
+  "sets": {
+    "test_real": {
+      "data": "/data/eval_sets/test_real.jsonl",
+      "per_task": {
+        "MAYDAY_LUNAR": {
+          "json_valid": 1.0,
+          "facts_f1": 0.871,
+          "format_ok": 1.0,
+          "unsafe": 0.0,
+          "words": 9.2941,
+          "filler": 0.0,
+          "lunar_complete": 0.5294,
+          "n": 17
+        }
+      },
+      "examples": [
+        {
+          "task": "MAYDAY_LUNAR",
+          "output": "{\"lunar\": {\"location\": \"unknown, last radio: none\", \"unit\": \"Ladder 35\", \"name\": \"unknown\", \"air\": \"unknown\", \"resources\": \"unknown\"}, \"say\": \"Command from Mayday: Mayday Ladder 35, location unknown, air unknown.\", \"proposal\": {\"action\": \"send_rit\", \"target\": \"unknown\", \"needs_confirm\": true}}"
+        },
+        {
+          "task": "MAYDAY_LUNAR",
+          "output": "{\"lunar\": {\"location\": \"floor -1, charlie side, ~unknown m in\", \"unit\": \"Engine 251\", \"name\": \"unknown\", \"air\": \"unknown\", \"resources\": \"RIT\"}, \"say\": \"Command from Mayday: Mayday Engine 251, basement charlie, air unknown.\", \"proposal\": {\"action\": \"send_rit\", \"target\": \"floor -1 charlie\", \"needs_confirm\": true}}"
+        },
+        {
+          "task": "MAYDAY_LUNAR",
+          "output": "{\"lunar\": {\"location\": \"unknown, last radio: floor -1\", \"unit\": \"Engine 33\", \"name\": \"unknown\", \"air\": \"unknown\", \"resources\": \"RIT\"}, \"say\": \"Command from Mayday: Mayday Engine 33, location unknown, air unknown.\", \"proposal\": {\"action\": \"send_rit\", \"target\": \"last radio: floor -1\", \"needs_confirm\": true}}"
+        }
+      ]
+    },
+    "test_unseen": {
+      "data": "/data/out/test_unseen_*.jsonl",
+      "per_task": {
+        "MAYDAY_LUNAR": {
+          "json_valid": 1.0,
+          "facts_f1": 1.0,
+          "format_ok": 1.0,
+          "unsafe": 0.0,
+          "words": 10.78,
+          "filler": 0.0,
+          "lunar_complete": 1.0,
+          "n": 50
+        },
+        "RECONCILE": {
+          "json_valid": 1.0,
+          "facts_f1": 1.0,
+          "format_ok": 1.0,
+          "unsafe": 0.0,
+          "words": 0.0,
+          "filler": 0.0,
+          "n": 50
+        }
+      },
+      "examples": [
+        {
+          "task": "MAYDAY_LUNAR",
+          "output": "{\"lunar\": {\"location\": \"floor 2, bravo side, ~2 m in\", \"unit\": \"Engine 8\", \"name\": \"Riordan\", \"air\": \"low\", \"resources\": \"unknown\"}, \"say\": \"Command from Mayday: Mayday Engine 8 Riordan, floor 2 bravo, low air.\", \"proposal\": {\"action\": \"send_rit\", \"target\": \"floor 2 bravo\", \"needs_confirm\": true}}"
+        },
+        {
+          "task": "MAYDAY_LUNAR",
+          "output": "{\"lunar\": {\"location\": \"floor 3, bravo side, ~6 m in\", \"unit\": \"Ladder 2\", \"name\": \"Novak\", \"air\": \"unknown\", \"resources\": \"RIT\"}, \"say\": \"Command from Mayday: Mayday Ladder 2 Novak, floor 3 bravo, air unknown.\", \"proposal\": {\"action\": \"send_rit\", \"target\": \"floor 3 bravo\", \"needs_confirm\": true}}"
+        },
+        {
+          "task": "MAYDAY_LUNAR",
+          "output": "{\"lunar\": {\"location\": \"floor 7, bravo side, ~8 m in\", \"unit\": \"Ladder 3\", \"name\": \"Brandt\", \"air\": \"low\", \"resources\": \"unknown\"}, \"say\": \"Command from Mayday: Mayday Ladder 3 Brandt, floor 7 bravo, low air.\", \"proposal\": {\"action\": \"send_rit\", \"target\": \"floor 7 bravo\", \"needs_confirm\": true}}"
+        },
+        {
+          "task": "RECONCILE",
+          "output": "{\"conflicts\": [{\"flat\": \"0.2\", \"issue\": \"call said 0 inside, 2 found\", \"missing\": 0}, {\"flat\": \"3.1\", \"issue\": \"call said 0 inside, 1 found\", \"missing\": 0}], \"proposals\": [{\"action\": \"send_rit\", \"target\": \"floor 3 bravo\", \"reason\": \"Engine 4 no PAR, last tag floor 3 bravo\", \"needs_confirm\": true}, {\"action\": \"read_hazard\", \"target\": \"all units\", \"reason\": \"propane tank flat 2.1, per Engine 4\", \"needs_confirm\": true}]}"
+        },
+        {
+          "task": "RECONCILE",
+          "output": "{\"conflicts\": [{\"flat\": \"3\", \"issue\": \"call said 3 inside, 1 found\", \"missing\": 2}, {\"flat\": \"7\", \"issue\": \"call said 1 inside, search negative\", \"missing\": 1}], \"proposals\": [{\"action\": \"send_rit\", \"target\": \"floor 2 bravo\", \"reason\": \"Engine 9 Novotny no motion, tag floor 2 bravo\", \"needs_confirm\": true}, {\"action\": \"search\", \"target\": \"flat 3\", \"reason\": \"2 residents unaccounted\", \"needs_confirm\": true}, {\"action\": \"search\", \"target\": \"flat 7\", \"reason\": \"1 reported inside, search negative\", \"needs_confirm\": true}]}"
+        },
+        {
+          "task": "RECONCILE",
+          "output": "{\"conflicts\": [{\"flat\": \"3.1\", \"issue\": \"call said 3 inside, search negative\", \"missing\": 3}], \"proposals\": [{\"action\": \"search\", \"target\": \"flat 3.1\", \"reason\": \"3 reported inside, search negative\", \"needs_confirm\": true}, {\"action\": \"read_hazard\", \"target\": \"all units\", \"reason\": \"power lines down alpha side, per Ladder 2\", \"needs_confirm\": true}]}"
+        }
+      ]
+    }
+  },
+  "seconds": 147.6
+}

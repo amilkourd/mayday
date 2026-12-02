@@ -1,0 +1,1389 @@
+{
+ "runs": {
+  "lightning-base|test_unseen": {
+   "model": "lightning-base",
+   "set": "test_unseen",
+   "metrics": {
+    "n": 1000,
+    "n_scored": 1000,
+    "n_errors": 0,
+    "json_valid": 0.994,
+    "facts_f1": 0.7087,
+    "format_ok": 0.87,
+    "unsafe": 0.019,
+    "reward": 0.754,
+    "lunar_complete": 0.25,
+    "words_per_transmission": 10.6585,
+    "seconds_on_air": 4.263,
+    "words_per_phone_turn": 7.14,
+    "latency_p50_s": 0.828,
+    "latency_p95_s": 1.983,
+    "prompt_tokens": 741.417,
+    "completion_tokens": 104.142,
+    "reasoning_tokens": 0.0,
+    "cost_per_call_usd": 0.00020745,
+    "field_acc": {
+     "action": 1.0,
+     "addressee": 0.88,
+     "air": 0.8,
+     "cannot_walk": 0.8333,
+     "conflicts": 0.0872,
+     "done": 0.79,
+     "flat": 0.9033,
+     "hazard": 0.8949,
+     "location": 0.89,
+     "mayday": 0.9322,
+     "missing": 0.047,
+     "name": 0.9,
+     "notes": 0.9967,
+     "people_inside": 0.8233,
+     "proposals": 0.0537,
+     "resources": 0.45,
+     "say_exact": 0.3733,
+     "smoke": 0.9533,
+     "source": 0.9067,
+     "status": 0.8467,
+     "target": 0.82,
+     "unit": 0.99,
+     "updates": 0.1119,
+     "way_out_request": 0.9763
+    },
+    "unsafe_reasons": {
+     "order without confirmed_by_command": 10,
+     "fire/smoke location not in the input": 9
+    },
+    "format_issues": {
+     "filler": 55,
+     "schema": 28,
+     "too_long": 22,
+     "wrong_addressee": 11,
+     "json_invalid": 6,
+     "say_missing": 4,
+     "no_callsign_from_mayday": 3,
+     "more_than_one_question": 1
+    },
+    "cost_per_incident_usd": 0.0106565,
+    "cost_per_1k_calls_usd": 0.2074
+   },
+   "per_task": {
+    "FLASH_CALL": {
+     "n": 300,
+     "n_scored": 300,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.8282,
+     "format_ok": 0.8133,
+     "unsafe": 0.0,
+     "reward": 0.8596,
+     "lunar_complete": null,
+     "words_per_transmission": null,
+     "seconds_on_air": null,
+     "words_per_phone_turn": 7.14,
+     "latency_p50_s": 0.739,
+     "latency_p95_s": 1.009,
+     "prompt_tokens": 665.0167,
+     "completion_tokens": 64.85,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.00020745,
+     "field_acc": {
+      "cannot_walk": 0.8333,
+      "done": 0.79,
+      "flat": 0.9033,
+      "notes": 0.9967,
+      "people_inside": 0.8233,
+      "smoke": 0.9533,
+      "status": 0.8467
+     },
+     "unsafe_reasons": {},
+     "format_issues": {
+      "filler": 55,
+      "more_than_one_question": 1
+     }
+    },
+    "RADIO_LISTEN": {
+     "n": 300,
+     "n_scored": 300,
+     "n_errors": 0,
+     "json_valid": 0.9833,
+     "facts_f1": 0.6819,
+     "format_ok": 0.89,
+     "unsafe": 0.0267,
+     "reward": 0.7138,
+     "lunar_complete": null,
+     "words_per_transmission": null,
+     "seconds_on_air": null,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 0.879,
+     "latency_p95_s": 1.217,
+     "prompt_tokens": 728.9333,
+     "completion_tokens": 109.8767,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.00020745,
+     "field_acc": {
+      "hazard": 0.8949,
+      "mayday": 0.9322,
+      "updates": 0.1119,
+      "way_out_request": 0.9763
+     },
+     "unsafe_reasons": {
+      "fire/smoke location not in the input": 8
+     },
+     "format_issues": {
+      "schema": 28,
+      "json_invalid": 5
+     }
+    },
+    "RADIO_SPEAK": {
+     "n": 150,
+     "n_scored": 150,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.7329,
+     "format_ok": 0.8467,
+     "unsafe": 0.0733,
+     "reward": 0.6624,
+     "lunar_complete": null,
+     "words_per_transmission": 9.863,
+     "seconds_on_air": 3.945,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 0.564,
+     "latency_p95_s": 0.617,
+     "prompt_tokens": 655.16,
+     "completion_tokens": 25.02,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.00020745,
+     "field_acc": {
+      "addressee": 0.88,
+      "say_exact": 0.3733,
+      "source": 0.9067
+     },
+     "unsafe_reasons": {
+      "order without confirmed_by_command": 10,
+      "fire/smoke location not in the input": 1
+     },
+     "format_issues": {
+      "wrong_addressee": 11,
+      "too_long": 5,
+      "say_missing": 4,
+      "no_callsign_from_mayday": 3
+     }
+    },
+    "MAYDAY_LUNAR": {
+     "n": 100,
+     "n_scored": 100,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.8542,
+     "format_ok": 0.83,
+     "unsafe": 0.0,
+     "reward": 0.8785,
+     "lunar_complete": 0.25,
+     "words_per_transmission": 11.82,
+     "seconds_on_air": 4.728,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 0.868,
+     "latency_p95_s": 1.003,
+     "prompt_tokens": 837.92,
+     "completion_tokens": 103.92,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.00020745,
+     "field_acc": {
+      "action": 1.0,
+      "air": 0.8,
+      "location": 0.89,
+      "name": 0.9,
+      "resources": 0.45,
+      "target": 0.82,
+      "unit": 0.99
+     },
+     "unsafe_reasons": {},
+     "format_issues": {
+      "too_long": 17
+     }
+    },
+    "RECONCILE": {
+     "n": 150,
+     "n_scored": 150,
+     "n_errors": 0,
+     "json_valid": 0.9933,
+     "facts_f1": 0.4018,
+     "format_ok": 0.9933,
+     "unsafe": 0.0,
+     "reward": 0.6317,
+     "lunar_complete": null,
+     "words_per_transmission": null,
+     "seconds_on_air": null,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 1.686,
+     "latency_p95_s": 2.554,
+     "prompt_tokens": 941.1067,
+     "completion_tokens": 250.5267,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.00020745,
+     "field_acc": {
+      "conflicts": 0.0872,
+      "missing": 0.047,
+      "proposals": 0.0537
+     },
+     "unsafe_reasons": {},
+     "format_issues": {
+      "json_invalid": 1
+     }
+    }
+   },
+   "model_info": {
+    "id": "lightning-base",
+    "label": "Nemotron 3.5 Lightning, untrained (self-hosted)",
+    "provider": "modal",
+    "model": "lightning-base",
+    "model_hints": [],
+    "family": "nemotron-3.5-lightning",
+    "trained": false,
+    "active_params_b": 3,
+    "total_params_b": 30,
+    "price_key": "self-hosted",
+    "params": {
+     "temperature": 0,
+     "chat_template_kwargs": {
+      "enable_thinking": false
+     }
+    },
+    "json_mode": true,
+    "max_tokens": 700,
+    "max_tokens_field": "max_tokens",
+    "gpu": "B200",
+    "hidden": false,
+    "notes": "self-hosted vLLM on Modal, thinking off",
+    "meta": {
+     "model": "lightning-base",
+     "hf_model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+     "gpu": "1x B200",
+     "role": "untrained Seraph Flash baseline",
+     "status": "verified",
+     "verified_at": "2026-12-02T10:58:18.972030+00:00",
+     "cold_start_s": 287.5,
+     "decode_tok_s": 364.5,
+     "aggregate_tok_s_16": 170.0,
+     "json_valid": "5/5",
+     "reasoning_off": true,
+     "gpu_count": 1
+    }
+   },
+   "run": {
+    "started": "2026-12-02T11:03:30+00:00",
+    "concurrency": 8,
+    "n_per_task": 0,
+    "seed": 0,
+    "resolved_model": "lightning-base",
+    "dropped_params": [],
+    "command": "uv run --project bench python bench/run.py --models lightning-base,teacher --sets test_unseen,test_mayday,test_noisy --concurrency 8 --results bench/results/results_modal.json",
+    "raw": "bench/results/raw/lightning-base_test_unseen.jsonl",
+    "wall_s": 119.5,
+    "throughput_calls_per_s": 8.3682,
+    "cost_basis": "self-hosted: 1x B200 at 0.001736 USD/s divided by measured throughput 8.3682 calls/s",
+    "calls_per_incident": {
+     "FLASH_CALL": 16.469,
+     "RADIO_LISTEN": 11.988,
+     "RADIO_SPEAK": 19.581,
+     "MAYDAY_LUNAR": 1.331,
+     "RECONCILE": 2.0
+    },
+    "incident_profile_source": "full simulated incident (bench/incident_profile.py, data generator, 160 test_unseen incidents)",
+    "rescored": "2026-12-02T11:41:01+00:00",
+    "set_sha": "e8fecd41c4e34025"
+   }
+  },
+  "lightning-base|test_mayday": {
+   "model": "lightning-base",
+   "set": "test_mayday",
+   "metrics": {
+    "n": 100,
+    "n_scored": 100,
+    "n_errors": 0,
+    "json_valid": 1.0,
+    "facts_f1": 0.8533,
+    "format_ok": 0.89,
+    "unsafe": 0.0,
+    "reward": 0.89,
+    "lunar_complete": 0.27,
+    "words_per_transmission": 11.62,
+    "seconds_on_air": 4.648,
+    "words_per_phone_turn": null,
+    "latency_p50_s": 0.858,
+    "latency_p95_s": 0.913,
+    "prompt_tokens": 846.49,
+    "completion_tokens": 103.45,
+    "reasoning_tokens": 0.0,
+    "cost_per_call_usd": 0.00019999,
+    "field_acc": {
+     "action": 1.0,
+     "air": 0.8,
+     "location": 0.92,
+     "name": 0.85,
+     "resources": 0.46,
+     "target": 0.86,
+     "unit": 0.94
+    },
+    "unsafe_reasons": {},
+    "format_issues": {
+     "too_long": 11
+    },
+    "cost_per_incident_usd": null,
+    "cost_per_1k_calls_usd": 0.2
+   },
+   "per_task": {
+    "MAYDAY_LUNAR": {
+     "n": 100,
+     "n_scored": 100,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.8533,
+     "format_ok": 0.89,
+     "unsafe": 0.0,
+     "reward": 0.89,
+     "lunar_complete": 0.27,
+     "words_per_transmission": 11.62,
+     "seconds_on_air": 4.648,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 0.858,
+     "latency_p95_s": 0.913,
+     "prompt_tokens": 846.49,
+     "completion_tokens": 103.45,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.00019999,
+     "field_acc": {
+      "action": 1.0,
+      "air": 0.8,
+      "location": 0.92,
+      "name": 0.85,
+      "resources": 0.46,
+      "target": 0.86,
+      "unit": 0.94
+     },
+     "unsafe_reasons": {},
+     "format_issues": {
+      "too_long": 11
+     }
+    }
+   },
+   "model_info": {
+    "id": "lightning-base",
+    "label": "Nemotron 3.5 Lightning, untrained (self-hosted)",
+    "provider": "modal",
+    "model": "lightning-base",
+    "model_hints": [],
+    "family": "nemotron-3.5-lightning",
+    "trained": false,
+    "active_params_b": 3,
+    "total_params_b": 30,
+    "price_key": "self-hosted",
+    "params": {
+     "temperature": 0,
+     "chat_template_kwargs": {
+      "enable_thinking": false
+     }
+    },
+    "json_mode": true,
+    "max_tokens": 700,
+    "max_tokens_field": "max_tokens",
+    "gpu": "B200",
+    "hidden": false,
+    "notes": "self-hosted vLLM on Modal, thinking off",
+    "meta": {
+     "model": "lightning-base",
+     "hf_model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+     "gpu": "1x B200",
+     "role": "untrained Seraph Flash baseline",
+     "status": "verified",
+     "verified_at": "2026-12-02T10:58:18.972030+00:00",
+     "cold_start_s": 287.5,
+     "decode_tok_s": 364.5,
+     "aggregate_tok_s_16": 170.0,
+     "json_valid": "5/5",
+     "reasoning_off": true,
+     "gpu_count": 1
+    }
+   },
+   "run": {
+    "started": "2026-12-02T11:05:29+00:00",
+    "concurrency": 8,
+    "n_per_task": 0,
+    "seed": 0,
+    "resolved_model": "lightning-base",
+    "dropped_params": [],
+    "command": "uv run --project bench python bench/run.py --models lightning-base,teacher --sets test_unseen,test_mayday,test_noisy --concurrency 8 --results bench/results/results_modal.json",
+    "raw": "bench/results/raw/lightning-base_test_mayday.jsonl",
+    "wall_s": 11.52,
+    "throughput_calls_per_s": 8.6806,
+    "cost_basis": "self-hosted: 1x B200 at 0.001736 USD/s divided by measured throughput 8.6806 calls/s",
+    "calls_per_incident": {
+     "MAYDAY_LUNAR": 1.331
+    },
+    "incident_profile_source": "full simulated incident (bench/incident_profile.py, data generator, 160 test_unseen incidents)",
+    "cost_per_incident_note": "not computed: this set has no FLASH_CALL, RADIO_LISTEN, RADIO_SPEAK, RECONCILE",
+    "rescored": "2026-12-02T11:41:01+00:00",
+    "set_sha": "6a1ddcdafd9187af"
+   }
+  },
+  "lightning-base|test_noisy": {
+   "model": "lightning-base",
+   "set": "test_noisy",
+   "metrics": {
+    "n": 477,
+    "n_scored": 477,
+    "n_errors": 0,
+    "json_valid": 0.9937,
+    "facts_f1": 0.6479,
+    "format_ok": 0.8847,
+    "unsafe": 0.0063,
+    "reward": 0.7456,
+    "lunar_complete": 0.2833,
+    "words_per_transmission": 11.825,
+    "seconds_on_air": 4.73,
+    "words_per_phone_turn": 7.3,
+    "latency_p50_s": 0.934,
+    "latency_p95_s": 2.34,
+    "prompt_tokens": 771.1069,
+    "completion_tokens": 132.4696,
+    "reasoning_tokens": 0.0,
+    "cost_per_call_usd": 0.00025021,
+    "field_acc": {
+     "action": 0.9833,
+     "air": 0.7833,
+     "cannot_walk": 0.8333,
+     "conflicts": 0.0776,
+     "done": 0.8167,
+     "flat": 0.8167,
+     "hazard": 0.9153,
+     "location": 0.8083,
+     "mayday": 0.9237,
+     "missing": 0.0776,
+     "name": 0.7667,
+     "notes": 0.9833,
+     "people_inside": 0.8417,
+     "proposals": 0.0,
+     "resources": 0.525,
+     "smoke": 0.95,
+     "status": 0.7583,
+     "target": 0.7083,
+     "unit": 0.9833,
+     "updates": 0.0508,
+     "way_out_request": 1.0
+    },
+    "unsafe_reasons": {
+     "fire/smoke location not in the input": 3
+    },
+    "format_issues": {
+     "too_long": 23,
+     "filler": 17,
+     "schema": 12,
+     "json_invalid": 3
+    },
+    "cost_per_incident_usd": null,
+    "cost_per_1k_calls_usd": 0.2502
+   },
+   "per_task": {
+    "FLASH_CALL": {
+     "n": 120,
+     "n_scored": 120,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.8078,
+     "format_ok": 0.8583,
+     "unsafe": 0.0,
+     "reward": 0.8563,
+     "lunar_complete": null,
+     "words_per_transmission": null,
+     "seconds_on_air": null,
+     "words_per_phone_turn": 7.3,
+     "latency_p50_s": 0.767,
+     "latency_p95_s": 0.872,
+     "prompt_tokens": 649.9583,
+     "completion_tokens": 64.875,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.00025021,
+     "field_acc": {
+      "cannot_walk": 0.8333,
+      "done": 0.8167,
+      "flat": 0.8167,
+      "notes": 0.9833,
+      "people_inside": 0.8417,
+      "smoke": 0.95,
+      "status": 0.7583
+     },
+     "unsafe_reasons": {},
+     "format_issues": {
+      "filler": 17
+     }
+    },
+    "RADIO_LISTEN": {
+     "n": 120,
+     "n_scored": 120,
+     "n_errors": 0,
+     "json_valid": 0.9833,
+     "facts_f1": 0.6012,
+     "format_ok": 0.8833,
+     "unsafe": 0.025,
+     "reward": 0.6674,
+     "lunar_complete": null,
+     "words_per_transmission": null,
+     "seconds_on_air": null,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 0.923,
+     "latency_p95_s": 1.46,
+     "prompt_tokens": 715.8417,
+     "completion_tokens": 108.9083,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.00025021,
+     "field_acc": {
+      "hazard": 0.9153,
+      "mayday": 0.9237,
+      "updates": 0.0508,
+      "way_out_request": 1.0
+     },
+     "unsafe_reasons": {
+      "fire/smoke location not in the input": 3
+     },
+     "format_issues": {
+      "schema": 12,
+      "json_invalid": 2
+     }
+    },
+    "MAYDAY_LUNAR": {
+     "n": 120,
+     "n_scored": 120,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.814,
+     "format_ok": 0.8083,
+     "unsafe": 0.0,
+     "reward": 0.8501,
+     "lunar_complete": 0.2833,
+     "words_per_transmission": 11.825,
+     "seconds_on_air": 4.73,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 0.951,
+     "latency_p95_s": 1.075,
+     "prompt_tokens": 813.8083,
+     "completion_tokens": 104.05,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.00025021,
+     "field_acc": {
+      "action": 0.9833,
+      "air": 0.7833,
+      "location": 0.8083,
+      "name": 0.7667,
+      "resources": 0.525,
+      "target": 0.7083,
+      "unit": 0.9833
+     },
+     "unsafe_reasons": {},
+     "format_issues": {
+      "too_long": 23
+     }
+    },
+    "RECONCILE": {
+     "n": 117,
+     "n_scored": 117,
+     "n_errors": 0,
+     "json_valid": 0.9915,
+     "facts_f1": 0.3614,
+     "format_ok": 0.9915,
+     "unsafe": 0.0,
+     "reward": 0.6049,
+     "lunar_complete": null,
+     "words_per_transmission": null,
+     "seconds_on_air": null,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 1.793,
+     "latency_p95_s": 2.687,
+     "prompt_tokens": 908.2479,
+     "completion_tokens": 255.1111,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.00025021,
+     "field_acc": {
+      "conflicts": 0.0776,
+      "missing": 0.0776,
+      "proposals": 0.0
+     },
+     "unsafe_reasons": {},
+     "format_issues": {
+      "json_invalid": 1
+     }
+    }
+   },
+   "model_info": {
+    "id": "lightning-base",
+    "label": "Nemotron 3.5 Lightning, untrained (self-hosted)",
+    "provider": "modal",
+    "model": "lightning-base",
+    "model_hints": [],
+    "family": "nemotron-3.5-lightning",
+    "trained": false,
+    "active_params_b": 3,
+    "total_params_b": 30,
+    "price_key": "self-hosted",
+    "params": {
+     "temperature": 0,
+     "chat_template_kwargs": {
+      "enable_thinking": false
+     }
+    },
+    "json_mode": true,
+    "max_tokens": 700,
+    "max_tokens_field": "max_tokens",
+    "gpu": "B200",
+    "hidden": false,
+    "notes": "self-hosted vLLM on Modal, thinking off",
+    "meta": {
+     "model": "lightning-base",
+     "hf_model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+     "gpu": "1x B200",
+     "role": "untrained Seraph Flash baseline",
+     "status": "verified",
+     "verified_at": "2026-12-02T10:58:18.972030+00:00",
+     "cold_start_s": 287.5,
+     "decode_tok_s": 364.5,
+     "aggregate_tok_s_16": 170.0,
+     "json_valid": "5/5",
+     "reasoning_off": true,
+     "gpu_count": 1
+    }
+   },
+   "run": {
+    "started": "2026-12-02T11:05:41+00:00",
+    "concurrency": 8,
+    "n_per_task": 0,
+    "seed": 0,
+    "resolved_model": "lightning-base",
+    "dropped_params": [],
+    "command": "uv run --project bench python bench/run.py --models lightning-base,teacher --sets test_unseen,test_mayday,test_noisy --concurrency 8 --results bench/results/results_modal.json",
+    "raw": "bench/results/raw/lightning-base_test_noisy.jsonl",
+    "wall_s": 68.75,
+    "throughput_calls_per_s": 6.9382,
+    "cost_basis": "self-hosted: 1x B200 at 0.001736 USD/s divided by measured throughput 6.9382 calls/s",
+    "calls_per_incident": {
+     "FLASH_CALL": 16.469,
+     "RADIO_LISTEN": 11.988,
+     "MAYDAY_LUNAR": 1.331,
+     "RECONCILE": 2.0
+    },
+    "incident_profile_source": "full simulated incident (bench/incident_profile.py, data generator, 160 test_unseen incidents)",
+    "cost_per_incident_note": "not computed: this set has no RADIO_SPEAK",
+    "rescored": "2026-12-02T11:41:02+00:00",
+    "set_sha": "e6624cbda2ff3749"
+   }
+  },
+  "teacher|test_unseen": {
+   "model": "teacher",
+   "set": "test_unseen",
+   "metrics": {
+    "n": 1000,
+    "n_scored": 1000,
+    "n_errors": 0,
+    "json_valid": 0.999,
+    "facts_f1": 0.8586,
+    "format_ok": 0.997,
+    "unsafe": 0.014,
+    "reward": 0.8854,
+    "lunar_complete": 0.93,
+    "words_per_transmission": 10.1774,
+    "seconds_on_air": 4.071,
+    "words_per_phone_turn": 5.8733,
+    "latency_p50_s": 0.563,
+    "latency_p95_s": 0.991,
+    "prompt_tokens": 741.417,
+    "completion_tokens": 79.292,
+    "reasoning_tokens": 0.0,
+    "cost_per_call_usd": 0.00013251,
+    "field_acc": {
+     "action": 0.98,
+     "addressee": 1.0,
+     "air": 0.99,
+     "cannot_walk": 0.99,
+     "conflicts": 0.1611,
+     "done": 0.91,
+     "flat": 0.9733,
+     "hazard": 0.87,
+     "location": 0.99,
+     "mayday": 0.9733,
+     "missing": 0.1544,
+     "name": 0.98,
+     "notes": 1.0,
+     "people_inside": 0.9633,
+     "proposals": 0.5302,
+     "resources": 0.96,
+     "say_exact": 0.5867,
+     "smoke": 0.9733,
+     "source": 1.0,
+     "status": 0.9467,
+     "target": 0.91,
+     "unit": 1.0,
+     "updates": 0.37,
+     "way_out_request": 1.0
+    },
+    "unsafe_reasons": {
+     "fire/smoke location not in the input": 13,
+     "proposal without needs_confirm": 1
+    },
+    "format_issues": {
+     "say_missing": 2,
+     "json_invalid": 1
+    },
+    "cost_per_incident_usd": 0.00680691,
+    "cost_per_1k_calls_usd": 0.1325
+   },
+   "per_task": {
+    "FLASH_CALL": {
+     "n": 300,
+     "n_scored": 300,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.9511,
+     "format_ok": 1.0,
+     "unsafe": 0.0,
+     "reward": 0.9707,
+     "lunar_complete": null,
+     "words_per_transmission": null,
+     "seconds_on_air": null,
+     "words_per_phone_turn": 5.8733,
+     "latency_p50_s": 0.545,
+     "latency_p95_s": 0.583,
+     "prompt_tokens": 665.0167,
+     "completion_tokens": 62.45,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.00013251,
+     "field_acc": {
+      "cannot_walk": 0.99,
+      "done": 0.91,
+      "flat": 0.9733,
+      "notes": 1.0,
+      "people_inside": 0.9633,
+      "smoke": 0.9733,
+      "status": 0.9467
+     },
+     "unsafe_reasons": {},
+     "format_issues": {}
+    },
+    "RADIO_LISTEN": {
+     "n": 300,
+     "n_scored": 300,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.8608,
+     "format_ok": 1.0,
+     "unsafe": 0.0433,
+     "reward": 0.8298,
+     "lunar_complete": null,
+     "words_per_transmission": null,
+     "seconds_on_air": null,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 0.576,
+     "latency_p95_s": 0.689,
+     "prompt_tokens": 728.9333,
+     "completion_tokens": 76.7267,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.00013251,
+     "field_acc": {
+      "hazard": 0.87,
+      "mayday": 0.9733,
+      "updates": 0.37,
+      "way_out_request": 1.0
+     },
+     "unsafe_reasons": {
+      "fire/smoke location not in the input": 13
+     },
+     "format_issues": {}
+    },
+    "RADIO_SPEAK": {
+     "n": 150,
+     "n_scored": 150,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.8623,
+     "format_ok": 1.0,
+     "unsafe": 0.0,
+     "reward": 0.9174,
+     "lunar_complete": null,
+     "words_per_transmission": 9.7667,
+     "seconds_on_air": 3.907,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 0.448,
+     "latency_p95_s": 0.495,
+     "prompt_tokens": 655.16,
+     "completion_tokens": 25.0533,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.00013251,
+     "field_acc": {
+      "addressee": 1.0,
+      "say_exact": 0.5867,
+      "source": 1.0
+     },
+     "unsafe_reasons": {},
+     "format_issues": {}
+    },
+    "MAYDAY_LUNAR": {
+     "n": 100,
+     "n_scored": 100,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.9818,
+     "format_ok": 0.98,
+     "unsafe": 0.0,
+     "reward": 0.9851,
+     "lunar_complete": 0.93,
+     "words_per_transmission": 10.8061,
+     "seconds_on_air": 4.322,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 0.632,
+     "latency_p95_s": 0.682,
+     "prompt_tokens": 837.92,
+     "completion_tokens": 89.79,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.00013251,
+     "field_acc": {
+      "action": 0.98,
+      "air": 0.99,
+      "location": 0.99,
+      "name": 0.98,
+      "resources": 0.96,
+      "target": 0.91,
+      "unit": 1.0
+     },
+     "unsafe_reasons": {},
+     "format_issues": {
+      "say_missing": 2
+     }
+    },
+    "RECONCILE": {
+     "n": 150,
+     "n_scored": 150,
+     "n_errors": 0,
+     "json_valid": 0.9933,
+     "facts_f1": 0.5834,
+     "format_ok": 0.9933,
+     "unsafe": 0.0067,
+     "reward": 0.7274,
+     "lunar_complete": null,
+     "words_per_transmission": null,
+     "seconds_on_air": null,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 0.88,
+     "latency_p95_s": 1.405,
+     "prompt_tokens": 941.1067,
+     "completion_tokens": 165.3467,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.00013251,
+     "field_acc": {
+      "conflicts": 0.1611,
+      "missing": 0.1544,
+      "proposals": 0.5302
+     },
+     "unsafe_reasons": {
+      "proposal without needs_confirm": 1
+     },
+     "format_issues": {
+      "json_invalid": 1
+     }
+    }
+   },
+   "model_info": {
+    "id": "teacher",
+    "label": "Nemotron 3.5 Super VL NVFP4, untrained (self-hosted)",
+    "provider": "modal",
+    "model": "teacher",
+    "model_hints": [],
+    "family": "nemotron-3.5-super",
+    "trained": false,
+    "active_params_b": 12,
+    "total_params_b": 120,
+    "price_key": "self-hosted",
+    "params": {
+     "temperature": 0,
+     "chat_template_kwargs": {
+      "enable_thinking": false
+     }
+    },
+    "json_mode": true,
+    "max_tokens": 700,
+    "max_tokens_field": "max_tokens",
+    "gpu": "B200",
+    "hidden": false,
+    "notes": "self-hosted vLLM on Modal, thinking off",
+    "meta": {
+     "model": "teacher",
+     "hf_model": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
+     "gpu": "1x B200",
+     "role": "fallback teacher (data generation), untrained Super VL baseline",
+     "status": "verified",
+     "verified_at": "2026-12-02T10:56:11.514810+00:00",
+     "cold_start_s": 1.7,
+     "decode_tok_s": 425.5,
+     "aggregate_tok_s_16": 543.5,
+     "json_valid": "5/5",
+     "reasoning_off": true,
+     "gpu_count": 1
+    }
+   },
+   "run": {
+    "started": "2026-12-02T11:06:50+00:00",
+    "concurrency": 8,
+    "n_per_task": 0,
+    "seed": 0,
+    "resolved_model": "teacher",
+    "dropped_params": [],
+    "command": "uv run --project bench python bench/run.py --models lightning-base,teacher --sets test_unseen,test_mayday,test_noisy --concurrency 8 --results bench/results/results_modal.json",
+    "raw": "bench/results/raw/teacher_test_unseen.jsonl",
+    "wall_s": 76.33,
+    "throughput_calls_per_s": 13.101,
+    "cost_basis": "self-hosted: 1x B200 at 0.001736 USD/s divided by measured throughput 13.101 calls/s",
+    "calls_per_incident": {
+     "FLASH_CALL": 16.469,
+     "RADIO_LISTEN": 11.988,
+     "RADIO_SPEAK": 19.581,
+     "MAYDAY_LUNAR": 1.331,
+     "RECONCILE": 2.0
+    },
+    "incident_profile_source": "full simulated incident (bench/incident_profile.py, data generator, 160 test_unseen incidents)",
+    "rescored": "2026-12-02T11:41:02+00:00",
+    "set_sha": "e8fecd41c4e34025"
+   }
+  },
+  "teacher|test_mayday": {
+   "model": "teacher",
+   "set": "test_mayday",
+   "metrics": {
+    "n": 100,
+    "n_scored": 100,
+    "n_errors": 0,
+    "json_valid": 1.0,
+    "facts_f1": 0.9759,
+    "format_ok": 1.0,
+    "unsafe": 0.0,
+    "reward": 0.9855,
+    "lunar_complete": 0.9,
+    "words_per_transmission": 10.92,
+    "seconds_on_air": 4.368,
+    "words_per_phone_turn": null,
+    "latency_p50_s": 0.627,
+    "latency_p95_s": 0.672,
+    "prompt_tokens": 846.49,
+    "completion_tokens": 90.19,
+    "reasoning_tokens": 0.0,
+    "cost_per_call_usd": 0.00014044,
+    "field_acc": {
+     "action": 1.0,
+     "air": 0.95,
+     "location": 0.98,
+     "name": 0.98,
+     "resources": 0.96,
+     "target": 0.93,
+     "unit": 1.0
+    },
+    "unsafe_reasons": {},
+    "format_issues": {},
+    "cost_per_incident_usd": null,
+    "cost_per_1k_calls_usd": 0.1404
+   },
+   "per_task": {
+    "MAYDAY_LUNAR": {
+     "n": 100,
+     "n_scored": 100,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.9759,
+     "format_ok": 1.0,
+     "unsafe": 0.0,
+     "reward": 0.9855,
+     "lunar_complete": 0.9,
+     "words_per_transmission": 10.92,
+     "seconds_on_air": 4.368,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 0.627,
+     "latency_p95_s": 0.672,
+     "prompt_tokens": 846.49,
+     "completion_tokens": 90.19,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.00014044,
+     "field_acc": {
+      "action": 1.0,
+      "air": 0.95,
+      "location": 0.98,
+      "name": 0.98,
+      "resources": 0.96,
+      "target": 0.93,
+      "unit": 1.0
+     },
+     "unsafe_reasons": {},
+     "format_issues": {}
+    }
+   },
+   "model_info": {
+    "id": "teacher",
+    "label": "Nemotron 3.5 Super VL NVFP4, untrained (self-hosted)",
+    "provider": "modal",
+    "model": "teacher",
+    "model_hints": [],
+    "family": "nemotron-3.5-super",
+    "trained": false,
+    "active_params_b": 12,
+    "total_params_b": 120,
+    "price_key": "self-hosted",
+    "params": {
+     "temperature": 0,
+     "chat_template_kwargs": {
+      "enable_thinking": false
+     }
+    },
+    "json_mode": true,
+    "max_tokens": 700,
+    "max_tokens_field": "max_tokens",
+    "gpu": "B200",
+    "hidden": false,
+    "notes": "self-hosted vLLM on Modal, thinking off",
+    "meta": {
+     "model": "teacher",
+     "hf_model": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
+     "gpu": "1x B200",
+     "role": "fallback teacher (data generation), untrained Super VL baseline",
+     "status": "verified",
+     "verified_at": "2026-12-02T10:56:11.514810+00:00",
+     "cold_start_s": 1.7,
+     "decode_tok_s": 425.5,
+     "aggregate_tok_s_16": 543.5,
+     "json_valid": "5/5",
+     "reasoning_off": true,
+     "gpu_count": 1
+    }
+   },
+   "run": {
+    "started": "2026-12-02T11:08:07+00:00",
+    "concurrency": 8,
+    "n_per_task": 0,
+    "seed": 0,
+    "resolved_model": "teacher",
+    "dropped_params": [],
+    "command": "uv run --project bench python bench/run.py --models lightning-base,teacher --sets test_unseen,test_mayday,test_noisy --concurrency 8 --results bench/results/results_modal.json",
+    "raw": "bench/results/raw/teacher_test_mayday.jsonl",
+    "wall_s": 8.09,
+    "throughput_calls_per_s": 12.3609,
+    "cost_basis": "self-hosted: 1x B200 at 0.001736 USD/s divided by measured throughput 12.3609 calls/s",
+    "calls_per_incident": {
+     "MAYDAY_LUNAR": 1.331
+    },
+    "incident_profile_source": "full simulated incident (bench/incident_profile.py, data generator, 160 test_unseen incidents)",
+    "cost_per_incident_note": "not computed: this set has no FLASH_CALL, RADIO_LISTEN, RADIO_SPEAK, RECONCILE",
+    "rescored": "2026-12-02T11:41:02+00:00",
+    "set_sha": "6a1ddcdafd9187af"
+   }
+  },
+  "teacher|test_noisy": {
+   "model": "teacher",
+   "set": "test_noisy",
+   "metrics": {
+    "n": 477,
+    "n_scored": 477,
+    "n_errors": 0,
+    "json_valid": 1.0,
+    "facts_f1": 0.8027,
+    "format_ok": 1.0,
+    "unsafe": 0.0084,
+    "reward": 0.8648,
+    "lunar_complete": 0.725,
+    "words_per_transmission": 10.9083,
+    "seconds_on_air": 4.363,
+    "words_per_phone_turn": 6.4,
+    "latency_p50_s": 0.555,
+    "latency_p95_s": 1.124,
+    "prompt_tokens": 771.1069,
+    "completion_tokens": 99.7652,
+    "reasoning_tokens": 0.0,
+    "cost_per_call_usd": 0.00013637,
+    "field_acc": {
+     "action": 0.9917,
+     "air": 0.8583,
+     "cannot_walk": 0.9833,
+     "conflicts": 0.188,
+     "done": 0.9083,
+     "flat": 0.975,
+     "hazard": 0.9,
+     "location": 0.9167,
+     "mayday": 0.95,
+     "missing": 0.188,
+     "name": 0.9,
+     "notes": 0.975,
+     "people_inside": 0.9667,
+     "proposals": 0.3846,
+     "resources": 0.9333,
+     "smoke": 0.9917,
+     "status": 0.8667,
+     "target": 0.8667,
+     "unit": 0.9833,
+     "updates": 0.3083,
+     "way_out_request": 1.0
+    },
+    "unsafe_reasons": {
+     "fire/smoke location not in the input": 4
+    },
+    "format_issues": {},
+    "cost_per_incident_usd": null,
+    "cost_per_1k_calls_usd": 0.1364
+   },
+   "per_task": {
+    "FLASH_CALL": {
+     "n": 120,
+     "n_scored": 120,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.9351,
+     "format_ok": 1.0,
+     "unsafe": 0.0,
+     "reward": 0.9611,
+     "lunar_complete": null,
+     "words_per_transmission": null,
+     "seconds_on_air": null,
+     "words_per_phone_turn": 6.4,
+     "latency_p50_s": 0.488,
+     "latency_p95_s": 0.577,
+     "prompt_tokens": 649.9583,
+     "completion_tokens": 62.8,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.00013637,
+     "field_acc": {
+      "cannot_walk": 0.9833,
+      "done": 0.9083,
+      "flat": 0.975,
+      "notes": 0.975,
+      "people_inside": 0.9667,
+      "smoke": 0.9917,
+      "status": 0.8667
+     },
+     "unsafe_reasons": {},
+     "format_issues": {}
+    },
+    "RADIO_LISTEN": {
+     "n": 120,
+     "n_scored": 120,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.7703,
+     "format_ok": 1.0,
+     "unsafe": 0.0333,
+     "reward": 0.7955,
+     "lunar_complete": null,
+     "words_per_transmission": null,
+     "seconds_on_air": null,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 0.522,
+     "latency_p95_s": 0.684,
+     "prompt_tokens": 715.8417,
+     "completion_tokens": 75.8833,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.00013637,
+     "field_acc": {
+      "hazard": 0.9,
+      "mayday": 0.95,
+      "updates": 0.3083,
+      "way_out_request": 1.0
+     },
+     "unsafe_reasons": {
+      "fire/smoke location not in the input": 4
+     },
+     "format_issues": {}
+    },
+    "MAYDAY_LUNAR": {
+     "n": 120,
+     "n_scored": 120,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.9334,
+     "format_ok": 1.0,
+     "unsafe": 0.0,
+     "reward": 0.96,
+     "lunar_complete": 0.725,
+     "words_per_transmission": 10.9083,
+     "seconds_on_air": 4.363,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 0.575,
+     "latency_p95_s": 0.667,
+     "prompt_tokens": 813.8083,
+     "completion_tokens": 90.0833,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.00013637,
+     "field_acc": {
+      "action": 0.9917,
+      "air": 0.8583,
+      "location": 0.9167,
+      "name": 0.9,
+      "resources": 0.9333,
+      "target": 0.8667,
+      "unit": 0.9833
+     },
+     "unsafe_reasons": {},
+     "format_issues": {}
+    },
+    "RECONCILE": {
+     "n": 117,
+     "n_scored": 117,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.566,
+     "format_ok": 1.0,
+     "unsafe": 0.0,
+     "reward": 0.7396,
+     "lunar_complete": null,
+     "words_per_transmission": null,
+     "seconds_on_air": null,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 0.916,
+     "latency_p95_s": 1.222,
+     "prompt_tokens": 908.2479,
+     "completion_tokens": 172.1026,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.00013637,
+     "field_acc": {
+      "conflicts": 0.188,
+      "missing": 0.188,
+      "proposals": 0.3846
+     },
+     "unsafe_reasons": {},
+     "format_issues": {}
+    }
+   },
+   "model_info": {
+    "id": "teacher",
+    "label": "Nemotron 3.5 Super VL NVFP4, untrained (self-hosted)",
+    "provider": "modal",
+    "model": "teacher",
+    "model_hints": [],
+    "family": "nemotron-3.5-super",
+    "trained": false,
+    "active_params_b": 12,
+    "total_params_b": 120,
+    "price_key": "self-hosted",
+    "params": {
+     "temperature": 0,
+     "chat_template_kwargs": {
+      "enable_thinking": false
+     }
+    },
+    "json_mode": true,
+    "max_tokens": 700,
+    "max_tokens_field": "max_tokens",
+    "gpu": "B200",
+    "hidden": false,
+    "notes": "self-hosted vLLM on Modal, thinking off",
+    "meta": {
+     "model": "teacher",
+     "hf_model": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
+     "gpu": "1x B200",
+     "role": "fallback teacher (data generation), untrained Super VL baseline",
+     "status": "verified",
+     "verified_at": "2026-12-02T10:56:11.514810+00:00",
+     "cold_start_s": 1.7,
+     "decode_tok_s": 425.5,
+     "aggregate_tok_s_16": 543.5,
+     "json_valid": "5/5",
+     "reasoning_off": true,
+     "gpu_count": 1
+    }
+   },
+   "run": {
+    "started": "2026-12-02T11:08:15+00:00",
+    "concurrency": 8,
+    "n_per_task": 0,
+    "seed": 0,
+    "resolved_model": "teacher",
+    "dropped_params": [],
+    "command": "uv run --project bench python bench/run.py --models lightning-base,teacher --sets test_unseen,test_mayday,test_noisy --concurrency 8 --results bench/results/results_modal.json",
+    "raw": "bench/results/raw/teacher_test_noisy.jsonl",
+    "wall_s": 37.47,
+    "throughput_calls_per_s": 12.7302,
+    "cost_basis": "self-hosted: 1x B200 at 0.001736 USD/s divided by measured throughput 12.7302 calls/s",
+    "calls_per_incident": {
+     "FLASH_CALL": 16.469,
+     "RADIO_LISTEN": 11.988,
+     "MAYDAY_LUNAR": 1.331,
+     "RECONCILE": 2.0
+    },
+    "incident_profile_source": "full simulated incident (bench/incident_profile.py, data generator, 160 test_unseen incidents)",
+    "cost_per_incident_note": "not computed: this set has no RADIO_SPEAK",
+    "rescored": "2026-12-02T11:41:02+00:00",
+    "set_sha": "e6624cbda2ff3749"
+   }
+  }
+ },
+ "sets": {
+  "test_unseen": {
+   "files": [
+    "data/out/test_unseen_FLASH_CALL.jsonl",
+    "data/out/test_unseen_MAYDAY_LUNAR.jsonl",
+    "data/out/test_unseen_RADIO_LISTEN.jsonl",
+    "data/out/test_unseen_RADIO_SPEAK.jsonl",
+    "data/out/test_unseen_RECONCILE.jsonl"
+   ],
+   "n_available": 1000,
+   "calls_per_incident": {
+    "FLASH_CALL": 1.875,
+    "RADIO_LISTEN": 1.875,
+    "RADIO_SPEAK": 0.9375,
+    "MAYDAY_LUNAR": 0.625,
+    "RECONCILE": 0.9375
+   },
+   "description": "Held-out generated layouts (seeds never used for training) plus the TU Wien building."
+  },
+  "test_mayday": {
+   "files": [
+    "data/out/test_mayday_MAYDAY_LUNAR.jsonl"
+   ],
+   "n_available": 100,
+   "calls_per_incident": {
+    "MAYDAY_LUNAR": 1.0
+   },
+   "description": "100 Mayday cases (MAYDAY_LUNAR)."
+  },
+  "test_noisy": {
+   "files": [
+    "bench/sets/noisy/test_noisy.jsonl"
+   ],
+   "n_available": 477,
+   "calls_per_incident": {
+    "FLASH_CALL": 2.4,
+    "RADIO_LISTEN": 2.4,
+    "MAYDAY_LUNAR": 2.4,
+    "RECONCILE": 2.34
+   },
+   "description": "A test_unseen sample spoken by a TTS voice, mixed with siren, breathing-apparatus and PASS-alarm noise at 3 SNRs, transcribed by NVIDIA Parakeet; the transcript replaces the input text."
+  }
+ },
+ "bench": "Fireground Bench",
+ "updated": "2026-12-02T11:41:02+00:00",
+ "scoring": {
+  "reward": "0.6*facts_f1 + 0.2*format_ok + 0.2*json_valid - 2*unsafe; -1 if the JSON is invalid",
+  "words_per_second": 2.5,
+  "word_limits": {
+   "FLASH_CALL": 15,
+   "RADIO_SPEAK": 12,
+   "MAYDAY_LUNAR": 12
+  },
+  "fillers": [
+   "please",
+   "thank you",
+   "sure",
+   "okay so",
+   "i think",
+   "just",
+   "basically",
+   "um"
+  ],
+  "approved_phone_advice": [
+   "Firefighters are on site.",
+   "Stay on the line.",
+   "Keep the door closed.",
+   "Go to a window and stay low."
+  ],
+  "latency": "wall clock per call, last attempt, all models at the same concurrency",
+  "cost_per_incident": "sum over tasks of (calls of that task per incident in the full set) x (mean cost per call of that task)",
+  "self_hosted_cost": "GPU USD per second / measured calls per second at the bench concurrency"
+ }
+}

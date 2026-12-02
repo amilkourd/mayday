@@ -1,0 +1,37 @@
+{
+  "built_at": "2026-12-02T12:00:08",
+  "verbalizer": "template",
+  "args": {
+    "n_incidents": 2000,
+    "per_incident": 10.0,
+    "verbalizer": "template",
+    "splits": "train,test_unseen,test_mayday",
+    "test_incidents": 160,
+    "mayday_n": 100,
+    "teacher_limit": 200,
+    "concurrency": 64
+  },
+  "heldout_layout_seeds": [
+    900001,
+    900060
+  ],
+  "counts": {
+    "train": {
+      "FLASH_CALL": 7000,
+      "RADIO_LISTEN": 6000,
+      "RADIO_SPEAK": 3000,
+      "MAYDAY_LUNAR": 2000,
+      "RECONCILE": 2000
+    },
+    "test_unseen": {
+      "FLASH_CALL": 300,
+      "RADIO_LISTEN": 300,
+      "RADIO_SPEAK": 150,
+      "MAYDAY_LUNAR": 100,
+      "RECONCILE": 150
+    },
+    "test_mayday": {
+      "MAYDAY_LUNAR": 100
+    }
+  }
+}

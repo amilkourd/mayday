@@ -1,0 +1,19 @@
+[project]
+name = "mayday-bench"
+version = "0.1.0"
+description = "Fireground Bench: scoring, model registry, runner and report for Mayday"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27",
+    "python-dotenv>=1.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+python_files = ["test_*.py"]

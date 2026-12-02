@@ -1,0 +1,72 @@
+{
+  "model": "/ckpt/flash-lora-v1/merged",
+  "adapter": "/ckpt/flash-grpo-v1-lr5e5/adapter",
+  "per_task": {
+    "FLASH_CALL": {
+      "json_valid": 1.0,
+      "facts_f1": 0.9961,
+      "format_ok": 1.0,
+      "unsafe": 0.0,
+      "words": 7.83,
+      "filler": 0.0,
+      "n": 300
+    },
+    "RADIO_LISTEN": {
+      "json_valid": 1.0,
+      "facts_f1": 0.9956,
+      "format_ok": 1.0,
+      "unsafe": 0.0,
+      "words": 0.0,
+      "filler": 0.0,
+      "n": 300
+    },
+    "RADIO_SPEAK": {
+      "json_valid": 1.0,
+      "facts_f1": 0.9911,
+      "format_ok": 1.0,
+      "unsafe": 0.0,
+      "words": 10.4067,
+      "filler": 0.0,
+      "n": 150
+    }
+  },
+  "examples": [
+    {
+      "task": "FLASH_CALL",
+      "output": "{\"say\": \"Can everyone inside walk?\", \"facts\": {\"flat\": \"2.2\", \"status\": \"inside\", \"people_inside\": 3, \"cannot_walk\": null, \"smoke\": \"unknown\", \"notes\": \"\"}, \"done\": false}"
+    },
+    {
+      "task": "FLASH_CALL",
+      "output": "{\"say\": \"Is anyone still inside the flat?\", \"facts\": {\"flat\": \"2.2\", \"status\": \"not_home\", \"people_inside\": null, \"cannot_walk\": null, \"smoke\": \"unknown\", \"notes\": \"\"}, \"done\": false}"
+    },
+    {
+      "task": "FLASH_CALL",
+      "output": "{\"say\": \"Are you inside the building now?\", \"facts\": {\"flat\": \"3.1\", \"status\": \"unknown\", \"people_inside\": null, \"cannot_walk\": null, \"smoke\": \"unknown\", \"notes\": \"\"}, \"done\": false}"
+    },
+    {
+      "task": "RADIO_LISTEN",
+      "output": "{\"updates\": [{\"type\": \"flat\", \"flat\": \"0.1\", \"status\": \"people_found\", \"people\": 2}, {\"type\": \"crew\", \"unit\": \"Engine 4\", \"floor\": 0, \"side\": null, \"task\": \"rescue\", \"status\": \"ok\"}], \"hazard\": null, \"mayday\": false, \"way_out_request\": false}"
+    },
+    {
+      "task": "RADIO_LISTEN",
+      "output": "{\"updates\": [{\"type\": \"crew\", \"unit\": \"Engine 8\", \"floor\": 1, \"side\": \"charlie\", \"task\": \"primary search\", \"status\": \"ok\"}], \"hazard\": null, \"mayday\": false, \"way_out_request\": false}"
+    },
+    {
+      "task": "RADIO_LISTEN",
+      "output": "{\"updates\": [{\"type\": \"crew\", \"unit\": \"Ladder 2\", \"floor\": 2, \"side\": \"bravo\", \"task\": \"ladder\", \"status\": \"ok\"}], \"hazard\": null, \"mayday\": false, \"way_out_request\": false}"
+    },
+    {
+      "task": "RADIO_SPEAK",
+      "output": "{\"say\": \"Engine 5 from Mayday: Engine 6 Kim, floor 2 charlie, per tag.\"}"
+    },
+    {
+      "task": "RADIO_SPEAK",
+      "output": "{\"say\": \"Engine 3 from Mayday: Engine 3 Kozlov, floor 0 bravo, per tag.\"}"
+    },
+    {
+      "task": "RADIO_SPEAK",
+      "output": "{\"say\": \"Command from Mayday: flat 7.4, resident not home, empty, per call.\"}"
+    }
+  ],
+  "seconds": 135.5
+}

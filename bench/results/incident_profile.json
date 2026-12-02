@@ -1,0 +1,36 @@
+{
+ "calls_per_incident": {
+  "FLASH_CALL": 16.469,
+  "RADIO_LISTEN": 11.988,
+  "RADIO_SPEAK": 19.581,
+  "MAYDAY_LUNAR": 1.331,
+  "RECONCILE": 2.0
+ },
+ "total_calls_per_incident": 51.37,
+ "n_incidents": 160,
+ "spread": {
+  "FLASH_CALL": [
+   9,
+   26
+  ],
+  "RADIO_LISTEN": [
+   5,
+   24
+  ],
+  "RADIO_SPEAK": [
+   7,
+   45
+  ],
+  "MAYDAY_LUNAR": [
+   0,
+   3
+  ],
+  "RECONCILE": [
+   2,
+   2
+  ]
+ },
+ "source": "data/generator.py gen_incident + data/build.py candidates, test_unseen seeds 10000-10159",
+ "generated": "2026-12-02T11:38:19+00:00",
+ "command": "uv run --project bench python bench/incident_profile.py"
+}

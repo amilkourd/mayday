@@ -1,0 +1,28 @@
+{
+ "set": "test_noisy",
+ "source": "test_unseen",
+ "source_files": [
+  "test_unseen_FLASH_CALL.jsonl",
+  "test_unseen_MAYDAY_LUNAR.jsonl",
+  "test_unseen_RADIO_LISTEN.jsonl",
+  "test_unseen_RADIO_SPEAK.jsonl",
+  "test_unseen_RECONCILE.jsonl"
+ ],
+ "examples": 480,
+ "lines_per_snr": 426,
+ "snrs_db": [
+  10.0,
+  0.0,
+  -5.0
+ ],
+ "noise": "cycle",
+ "simulated": false,
+ "radio_filter": false,
+ "mean_wer": {
+  "+10": 0.1368,
+  "+0": 0.1854,
+  "-5": 0.2308
+ },
+ "pipeline": "Kokoro-82M TTS -> synthetic siren/SCBA/PASS noise -> NVIDIA Parakeet ASR (serve/audio.py on Modal)",
+ "command": "uv run --project bench --with modal python bench/make_noisy.py --source test_unseen --n 40 --snrs 10,0,-5 --noise cycle"
+}

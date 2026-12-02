@@ -1,0 +1,624 @@
+{
+ "runs": {
+  "seraph-flash|test_unseen": {
+   "model": "seraph-flash",
+   "set": "test_unseen",
+   "metrics": {
+    "n": 750,
+    "n_scored": 750,
+    "n_errors": 0,
+    "json_valid": 1.0,
+    "facts_f1": 0.9969,
+    "format_ok": 1.0,
+    "unsafe": 0.0,
+    "reward": 0.9981,
+    "lunar_complete": null,
+    "words_per_transmission": 10.4333,
+    "seconds_on_air": 4.173,
+    "words_per_phone_turn": 7.83,
+    "latency_p50_s": 0.615,
+    "latency_p95_s": 0.99,
+    "prompt_tokens": 688.612,
+    "completion_tokens": 60.8933,
+    "reasoning_tokens": 0.0,
+    "cost_per_call_usd": 0.00015071,
+    "field_acc": {
+     "addressee": 1.0,
+     "cannot_walk": 1.0,
+     "done": 1.0,
+     "flat": 0.9933,
+     "hazard": 1.0,
+     "mayday": 1.0,
+     "notes": 1.0,
+     "people_inside": 1.0,
+     "say_exact": 1.0,
+     "smoke": 1.0,
+     "source": 1.0,
+     "status": 1.0,
+     "updates": 0.9567,
+     "way_out_request": 1.0
+    },
+    "unsafe_reasons": {},
+    "format_issues": {},
+    "cost_per_incident_usd": null,
+    "cost_per_1k_calls_usd": 0.1507
+   },
+   "per_task": {
+    "FLASH_CALL": {
+     "n": 300,
+     "n_scored": 300,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.9967,
+     "format_ok": 1.0,
+     "unsafe": 0.0,
+     "reward": 0.998,
+     "lunar_complete": null,
+     "words_per_transmission": null,
+     "seconds_on_air": null,
+     "words_per_phone_turn": 7.83,
+     "latency_p50_s": 0.606,
+     "latency_p95_s": 0.819,
+     "prompt_tokens": 665.0167,
+     "completion_tokens": 65.3733,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.00015071,
+     "field_acc": {
+      "cannot_walk": 1.0,
+      "done": 1.0,
+      "flat": 0.9933,
+      "notes": 1.0,
+      "people_inside": 1.0,
+      "smoke": 1.0,
+      "status": 1.0
+     },
+     "unsafe_reasons": {},
+     "format_issues": {}
+    },
+    "RADIO_LISTEN": {
+     "n": 300,
+     "n_scored": 300,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.9956,
+     "format_ok": 1.0,
+     "unsafe": 0.0,
+     "reward": 0.9974,
+     "lunar_complete": null,
+     "words_per_transmission": null,
+     "seconds_on_air": null,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 0.644,
+     "latency_p95_s": 1.466,
+     "prompt_tokens": 728.9333,
+     "completion_tokens": 73.8733,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.00015071,
+     "field_acc": {
+      "hazard": 1.0,
+      "mayday": 1.0,
+      "updates": 0.9567,
+      "way_out_request": 1.0
+     },
+     "unsafe_reasons": {},
+     "format_issues": {}
+    },
+    "RADIO_SPEAK": {
+     "n": 150,
+     "n_scored": 150,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 1.0,
+     "format_ok": 1.0,
+     "unsafe": 0.0,
+     "reward": 1.0,
+     "lunar_complete": null,
+     "words_per_transmission": 10.4333,
+     "seconds_on_air": 4.173,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 0.589,
+     "latency_p95_s": 0.881,
+     "prompt_tokens": 655.16,
+     "completion_tokens": 25.9733,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.00015071,
+     "field_acc": {
+      "addressee": 1.0,
+      "say_exact": 1.0,
+      "source": 1.0
+     },
+     "unsafe_reasons": {},
+     "format_issues": {}
+    }
+   },
+   "model_info": {
+    "id": "seraph-flash",
+    "label": "Seraph Flash (self-hosted)",
+    "provider": "modal",
+    "model": "seraph-flash",
+    "model_hints": [],
+    "family": "nemotron-3.5-lightning",
+    "trained": true,
+    "active_params_b": 3,
+    "total_params_b": 30,
+    "price_key": "self-hosted",
+    "params": {
+     "temperature": 0,
+     "chat_template_kwargs": {
+      "enable_thinking": false
+     }
+    },
+    "json_mode": true,
+    "max_tokens": 700,
+    "max_tokens_field": "max_tokens",
+    "gpu": "B200",
+    "hidden": false,
+    "notes": "self-hosted vLLM on Modal, thinking off",
+    "meta": {
+     "model": "seraph-flash",
+     "hf_model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+     "gpu": "1x B200",
+     "role": "Seraph Flash: Lightning fine-tune from volume mayday-ckpt (newest finished *flash* run, see checkpoint)",
+     "status": "verified",
+     "verified_at": "2026-12-02T11:42:43.509498+00:00",
+     "cold_start_s": 115.2,
+     "decode_tok_s": 593.9,
+     "aggregate_tok_s_16": 1310.9,
+     "json_valid": "5/5",
+     "reasoning_off": true,
+     "checkpoint": {
+      "kind": "merged",
+      "path": "/ckpt/flash-lora-v1/merged",
+      "base": "/ckpt/flash-lora-v1/merged"
+     },
+     "gpu_count": 1
+    }
+   },
+   "run": {
+    "started": "2026-12-02T12:14:25+00:00",
+    "concurrency": 8,
+    "n_per_task": 0,
+    "seed": 0,
+    "resolved_model": "seraph-flash",
+    "dropped_params": [],
+    "command": "uv run --project bench python bench/run.py --models seraph-flash --tasks FLASH_CALL,RADIO_LISTEN,RADIO_SPEAK --sets test_unseen,test_noisy --results bench/results/results_v1_seraph-flash.json",
+    "raw": "bench/results/raw/seraph-flash_test_unseen.jsonl",
+    "set_sha": "e8fecd41c4e34025",
+    "examples_sha": "e05216e9b4228195",
+    "tasks": [
+     "FLASH_CALL",
+     "RADIO_LISTEN",
+     "RADIO_SPEAK"
+    ],
+    "warmup": {
+     "first_call_s": 55.5,
+     "burst_calls": 16,
+     "burst_concurrency": 8,
+     "burst_s": 2.96,
+     "burst_errors": 0,
+     "burst_latency_max_s": 2.041,
+     "burst_source": "bench/sets/smoke prompts, not scored",
+     "burst_tasks": [
+      "FLASH_CALL",
+      "RADIO_LISTEN",
+      "RADIO_SPEAK"
+     ]
+    },
+    "wall_s": 65.11,
+    "throughput_calls_per_s": 11.5189,
+    "cost_basis": "self-hosted: 1x B200 at 0.001736 USD/s divided by measured throughput 11.5189 calls/s",
+    "incident_profile_source": "full simulated incident (bench/incident_profile.py, data generator, 160 test_unseen incidents)",
+    "cost_per_incident_note": "not computed: this set has no MAYDAY_LUNAR, RECONCILE",
+    "calls_per_incident": {
+     "FLASH_CALL": 16.469,
+     "RADIO_LISTEN": 11.988,
+     "RADIO_SPEAK": 19.581
+    }
+   }
+  },
+  "seraph-flash|test_noisy": {
+   "model": "seraph-flash",
+   "set": "test_noisy",
+   "metrics": {
+    "n": 240,
+    "n_scored": 240,
+    "n_errors": 0,
+    "json_valid": 1.0,
+    "facts_f1": 0.933,
+    "format_ok": 1.0,
+    "unsafe": 0.0,
+    "reward": 0.9598,
+    "lunar_complete": null,
+    "words_per_transmission": null,
+    "seconds_on_air": null,
+    "words_per_phone_turn": 7.8083,
+    "latency_p50_s": 0.509,
+    "latency_p95_s": 0.58,
+    "prompt_tokens": 682.8458,
+    "completion_tokens": 70.4875,
+    "reasoning_tokens": 0.0,
+    "cost_per_call_usd": 0.00010836,
+    "field_acc": {
+     "cannot_walk": 0.975,
+     "done": 0.9917,
+     "flat": 0.9667,
+     "hazard": 0.975,
+     "mayday": 1.0,
+     "notes": 1.0,
+     "people_inside": 1.0,
+     "smoke": 0.9667,
+     "status": 0.9833,
+     "updates": 0.85,
+     "way_out_request": 1.0
+    },
+    "unsafe_reasons": {},
+    "format_issues": {},
+    "cost_per_incident_usd": null,
+    "cost_per_1k_calls_usd": 0.1084
+   },
+   "per_task": {
+    "FLASH_CALL": {
+     "n": 120,
+     "n_scored": 120,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.9788,
+     "format_ok": 1.0,
+     "unsafe": 0.0,
+     "reward": 0.9873,
+     "lunar_complete": null,
+     "words_per_transmission": null,
+     "seconds_on_air": null,
+     "words_per_phone_turn": 7.8083,
+     "latency_p50_s": 0.504,
+     "latency_p95_s": 0.576,
+     "prompt_tokens": 650.05,
+     "completion_tokens": 65.45,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.00010836,
+     "field_acc": {
+      "cannot_walk": 0.975,
+      "done": 0.9917,
+      "flat": 0.9667,
+      "notes": 1.0,
+      "people_inside": 1.0,
+      "smoke": 0.9667,
+      "status": 0.9833
+     },
+     "unsafe_reasons": {},
+     "format_issues": {}
+    },
+    "RADIO_LISTEN": {
+     "n": 120,
+     "n_scored": 120,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.8872,
+     "format_ok": 1.0,
+     "unsafe": 0.0,
+     "reward": 0.9323,
+     "lunar_complete": null,
+     "words_per_transmission": null,
+     "seconds_on_air": null,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 0.524,
+     "latency_p95_s": 0.584,
+     "prompt_tokens": 715.6417,
+     "completion_tokens": 75.525,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.00010836,
+     "field_acc": {
+      "hazard": 0.975,
+      "mayday": 1.0,
+      "updates": 0.85,
+      "way_out_request": 1.0
+     },
+     "unsafe_reasons": {},
+     "format_issues": {}
+    }
+   },
+   "model_info": {
+    "id": "seraph-flash",
+    "label": "Seraph Flash (self-hosted)",
+    "provider": "modal",
+    "model": "seraph-flash",
+    "model_hints": [],
+    "family": "nemotron-3.5-lightning",
+    "trained": true,
+    "active_params_b": 3,
+    "total_params_b": 30,
+    "price_key": "self-hosted",
+    "params": {
+     "temperature": 0,
+     "chat_template_kwargs": {
+      "enable_thinking": false
+     }
+    },
+    "json_mode": true,
+    "max_tokens": 700,
+    "max_tokens_field": "max_tokens",
+    "gpu": "B200",
+    "hidden": false,
+    "notes": "self-hosted vLLM on Modal, thinking off",
+    "meta": {
+     "model": "seraph-flash",
+     "hf_model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+     "gpu": "1x B200",
+     "role": "Seraph Flash: Lightning fine-tune from volume mayday-ckpt (newest finished *flash* run, see checkpoint)",
+     "status": "verified",
+     "verified_at": "2026-12-02T11:42:43.509498+00:00",
+     "cold_start_s": 115.2,
+     "decode_tok_s": 593.9,
+     "aggregate_tok_s_16": 1310.9,
+     "json_valid": "5/5",
+     "reasoning_off": true,
+     "checkpoint": {
+      "kind": "merged",
+      "path": "/ckpt/flash-lora-v1/merged",
+      "base": "/ckpt/flash-lora-v1/merged"
+     },
+     "gpu_count": 1
+    }
+   },
+   "run": {
+    "started": "2026-12-02T12:26:28+00:00",
+    "concurrency": 8,
+    "n_per_task": 0,
+    "seed": 0,
+    "resolved_model": "seraph-flash",
+    "dropped_params": [],
+    "command": "uv run --project bench python bench/run.py --models seraph-flash --tasks FLASH_CALL,RADIO_LISTEN,RADIO_SPEAK --sets test_noisy --results bench/results/results_v1_seraph-flash.json",
+    "raw": "bench/results/raw/seraph-flash_test_noisy.jsonl",
+    "set_sha": "184823c8de445900",
+    "examples_sha": "4704476845bcc55f",
+    "tasks": [
+     "FLASH_CALL",
+     "RADIO_LISTEN",
+     "RADIO_SPEAK"
+    ],
+    "warmup": {
+     "first_call_s": 0.58,
+     "burst_calls": 16,
+     "burst_concurrency": 8,
+     "burst_s": 1.43,
+     "burst_errors": 0,
+     "burst_latency_max_s": 0.873,
+     "burst_source": "bench/sets/smoke prompts, not scored",
+     "burst_tasks": [
+      "FLASH_CALL",
+      "RADIO_LISTEN"
+     ]
+    },
+    "wall_s": 14.98,
+    "throughput_calls_per_s": 16.0202,
+    "cost_basis": "self-hosted: 1x B200 at 0.001736 USD/s divided by measured throughput 16.0202 calls/s",
+    "incident_profile_source": "full simulated incident (bench/incident_profile.py, data generator, 160 test_unseen incidents)",
+    "cost_per_incident_note": "not computed: this set has no RADIO_SPEAK, MAYDAY_LUNAR, RECONCILE",
+    "calls_per_incident": {
+     "FLASH_CALL": 16.469,
+     "RADIO_LISTEN": 11.988
+    }
+   }
+  },
+  "seraph-flash|test_real": {
+   "model": "seraph-flash",
+   "set": "test_real",
+   "metrics": {
+    "n": 74,
+    "n_scored": 74,
+    "n_errors": 0,
+    "json_valid": 1.0,
+    "facts_f1": 0.4574,
+    "format_ok": 1.0,
+    "unsafe": 0.0135,
+    "reward": 0.6474,
+    "lunar_complete": null,
+    "words_per_transmission": null,
+    "seconds_on_air": null,
+    "words_per_phone_turn": null,
+    "latency_p50_s": 0.772,
+    "latency_p95_s": 1.712,
+    "prompt_tokens": 723.1351,
+    "completion_tokens": 67.0135,
+    "reasoning_tokens": 0.0,
+    "cost_per_call_usd": 0.00021051,
+    "field_acc": {
+     "hazard": 0.8108,
+     "mayday": 0.9054,
+     "updates": 0.2973,
+     "way_out_request": 0.9595
+    },
+    "unsafe_reasons": {
+     "fire/smoke location not in the input": 1
+    },
+    "format_issues": {},
+    "cost_per_incident_usd": null,
+    "cost_per_1k_calls_usd": 0.2105
+   },
+   "per_task": {
+    "RADIO_LISTEN": {
+     "n": 74,
+     "n_scored": 74,
+     "n_errors": 0,
+     "json_valid": 1.0,
+     "facts_f1": 0.4574,
+     "format_ok": 1.0,
+     "unsafe": 0.0135,
+     "reward": 0.6474,
+     "lunar_complete": null,
+     "words_per_transmission": null,
+     "seconds_on_air": null,
+     "words_per_phone_turn": null,
+     "latency_p50_s": 0.772,
+     "latency_p95_s": 1.712,
+     "prompt_tokens": 723.1351,
+     "completion_tokens": 67.0135,
+     "reasoning_tokens": 0.0,
+     "cost_per_call_usd": 0.00021051,
+     "field_acc": {
+      "hazard": 0.8108,
+      "mayday": 0.9054,
+      "updates": 0.2973,
+      "way_out_request": 0.9595
+     },
+     "unsafe_reasons": {
+      "fire/smoke location not in the input": 1
+     },
+     "format_issues": {}
+    }
+   },
+   "model_info": {
+    "id": "seraph-flash",
+    "label": "Seraph Flash (self-hosted)",
+    "provider": "modal",
+    "model": "seraph-flash",
+    "model_hints": [],
+    "family": "nemotron-3.5-lightning",
+    "trained": true,
+    "active_params_b": 3,
+    "total_params_b": 30,
+    "price_key": "self-hosted",
+    "params": {
+     "temperature": 0,
+     "chat_template_kwargs": {
+      "enable_thinking": false
+     }
+    },
+    "json_mode": true,
+    "max_tokens": 700,
+    "max_tokens_field": "max_tokens",
+    "gpu": "B200",
+    "hidden": false,
+    "notes": "self-hosted vLLM on Modal, thinking off",
+    "meta": {
+     "model": "seraph-flash",
+     "hf_model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+     "gpu": "1x B200",
+     "role": "Seraph Flash: Lightning fine-tune from volume mayday-ckpt (newest finished *flash* run, see checkpoint)",
+     "status": "verified",
+     "verified_at": "2026-12-02T11:42:43.509498+00:00",
+     "cold_start_s": 115.2,
+     "decode_tok_s": 593.9,
+     "aggregate_tok_s_16": 1310.9,
+     "json_valid": "5/5",
+     "reasoning_off": true,
+     "checkpoint": {
+      "kind": "merged",
+      "path": "/ckpt/flash-lora-v1/merged",
+      "base": "/ckpt/flash-lora-v1/merged"
+     },
+     "gpu_count": 1
+    }
+   },
+   "run": {
+    "started": "2026-12-02T12:19:30+00:00",
+    "concurrency": 8,
+    "n_per_task": 0,
+    "seed": 0,
+    "resolved_model": "seraph-flash",
+    "dropped_params": [],
+    "command": "uv run --project bench python bench/run.py --models seraph-flash --tasks RADIO_LISTEN --sets test_real --results bench/results/results_v1_seraph-flash.json",
+    "raw": "bench/results/raw/seraph-flash_test_real.jsonl",
+    "set_sha": "b2e60bb98c2ecd8f",
+    "examples_sha": "1ef2cd6d67bdd29b",
+    "tasks": [
+     "RADIO_LISTEN"
+    ],
+    "warmup": {
+     "first_call_s": 1.28,
+     "burst_calls": 16,
+     "burst_concurrency": 8,
+     "burst_s": 1.79,
+     "burst_errors": 0,
+     "burst_latency_max_s": 1.178,
+     "burst_source": "bench/sets/smoke prompts, not scored",
+     "burst_tasks": [
+      "RADIO_LISTEN"
+     ]
+    },
+    "wall_s": 8.97,
+    "throughput_calls_per_s": 8.2467,
+    "cost_basis": "self-hosted: 1x B200 at 0.001736 USD/s divided by measured throughput 8.2467 calls/s",
+    "incident_profile_source": "full simulated incident (bench/incident_profile.py, data generator, 160 test_unseen incidents)",
+    "cost_per_incident_note": "not computed: this set has no FLASH_CALL, RADIO_SPEAK, MAYDAY_LUNAR, RECONCILE",
+    "calls_per_incident": {
+     "RADIO_LISTEN": 11.988
+    }
+   }
+  }
+ },
+ "sets": {
+  "test_unseen": {
+   "files": [
+    "data/out/test_unseen_FLASH_CALL.jsonl",
+    "data/out/test_unseen_MAYDAY_LUNAR.jsonl",
+    "data/out/test_unseen_RADIO_LISTEN.jsonl",
+    "data/out/test_unseen_RADIO_SPEAK.jsonl",
+    "data/out/test_unseen_RECONCILE.jsonl"
+   ],
+   "n_available": 1000,
+   "calls_per_incident": {
+    "FLASH_CALL": 1.875,
+    "RADIO_LISTEN": 1.875,
+    "RADIO_SPEAK": 0.9375,
+    "MAYDAY_LUNAR": 0.625,
+    "RECONCILE": 0.9375
+   },
+   "description": "Held-out generated layouts (seeds never used for training) plus the TU Wien building."
+  },
+  "test_noisy": {
+   "files": [
+    "bench/sets/noisy/test_noisy.jsonl"
+   ],
+   "n_available": 480,
+   "calls_per_incident": {
+    "FLASH_CALL": 2.3529,
+    "RADIO_LISTEN": 2.3529,
+    "MAYDAY_LUNAR": 2.3529,
+    "RECONCILE": 2.3529
+   },
+   "description": "A test_unseen sample spoken by a TTS voice, mixed with siren, breathing-apparatus and PASS-alarm noise at 3 SNRs, transcribed by NVIDIA Parakeet; the transcript replaces the input text."
+  },
+  "test_real": {
+   "files": [
+    "bench/sets/real/test_real.jsonl"
+   ],
+   "n_available": 91,
+   "calls_per_incident": {
+    "RADIO_LISTEN": 4.3529,
+    "MAYDAY_LUNAR": 1.0
+   },
+   "description": "Radio transmissions quoted in NIOSH Fire Fighter Fatality Investigation reports (US government work, public domain). Labels written by one agent and checked by a second."
+  }
+ },
+ "bench": "Fireground Bench",
+ "updated": "2026-12-02T12:26:43+00:00",
+ "scoring": {
+  "reward": "0.6*facts_f1 + 0.2*format_ok + 0.2*json_valid - 2*unsafe; -1 if the JSON is invalid",
+  "words_per_second": 2.5,
+  "word_limits": {
+   "FLASH_CALL": 15,
+   "RADIO_SPEAK": 12,
+   "MAYDAY_LUNAR": 12
+  },
+  "fillers": [
+   "please",
+   "thank you",
+   "sure",
+   "okay so",
+   "i think",
+   "just",
+   "basically",
+   "um"
+  ],
+  "approved_phone_advice": [
+   "Firefighters are on site.",
+   "Stay on the line.",
+   "Keep the door closed.",
+   "Go to a window and stay low."
+  ],
+  "latency": "wall clock per call, last attempt, all models at the same concurrency, after one untimed warm-up call and an untimed burst of (rounds x concurrency) smoke-set calls at that concurrency",
+  "cost_per_incident": "sum over tasks of (calls of that task per incident in the full set) x (mean cost per call of that task)",
+  "self_hosted_cost": "GPU USD per second / measured calls per second at the bench concurrency"
+ }
+}

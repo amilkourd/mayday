@@ -1,0 +1,594 @@
+{
+ "note": "Same-example comparison: every model scored on exactly the same examples, per set and task.",
+ "command": "uv run --project bench python bench/same_examples.py",
+ "tables": [
+  {
+   "set": "test_mayday",
+   "task": "MAYDAY_LUNAR",
+   "n_common": 100,
+   "models": [
+    {
+     "model": "seraph-120b",
+     "n": 100,
+     "facts_f1": 1.0,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": 1
+    },
+    {
+     "model": "teacher",
+     "n": 100,
+     "facts_f1": 0.9768,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": 0.9
+    },
+    {
+     "model": "nemotron-3.5-super-vl",
+     "n": 100,
+     "facts_f1": 0.9702,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": 0.89
+    },
+    {
+     "model": "gpt-oss-120b",
+     "n": 100,
+     "facts_f1": 0.9656,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": 0.85
+    },
+    {
+     "model": "nemotron-3.5-lightning",
+     "n": 100,
+     "facts_f1": 0.8671,
+     "json_valid": 1,
+     "format_ok": 0.92,
+     "unsafe": 0.01,
+     "lunar_complete": 0.33
+    },
+    {
+     "model": "lightning-base",
+     "n": 100,
+     "facts_f1": 0.8533,
+     "json_valid": 1,
+     "format_ok": 0.89,
+     "unsafe": 0,
+     "lunar_complete": 0.27
+    }
+   ]
+  },
+  {
+   "set": "test_noisy",
+   "task": "FLASH_CALL",
+   "n_common": 120,
+   "models": [
+    {
+     "model": "seraph-flash",
+     "n": 120,
+     "facts_f1": 0.9825,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": null
+    },
+    {
+     "model": "lightning-base",
+     "n": 120,
+     "facts_f1": 0.8226,
+     "json_valid": 1,
+     "format_ok": 0.7833,
+     "unsafe": 0,
+     "lunar_complete": null
+    }
+   ]
+  },
+  {
+   "set": "test_noisy",
+   "task": "MAYDAY_LUNAR",
+   "n_common": 120,
+   "models": [
+    {
+     "model": "seraph-120b",
+     "n": 120,
+     "facts_f1": 0.9597,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": 0.8083
+    },
+    {
+     "model": "teacher",
+     "n": 120,
+     "facts_f1": 0.9379,
+     "json_valid": 1,
+     "format_ok": 0.975,
+     "unsafe": 0,
+     "lunar_complete": 0.7833
+    }
+   ]
+  },
+  {
+   "set": "test_noisy",
+   "task": "RADIO_LISTEN",
+   "n_common": 120,
+   "models": [
+    {
+     "model": "seraph-flash",
+     "n": 120,
+     "facts_f1": 0.9117,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": null
+    },
+    {
+     "model": "lightning-base",
+     "n": 120,
+     "facts_f1": 0.5907,
+     "json_valid": 1,
+     "format_ok": 0.875,
+     "unsafe": 0,
+     "lunar_complete": null
+    }
+   ]
+  },
+  {
+   "set": "test_noisy",
+   "task": "RECONCILE",
+   "n_common": 120,
+   "models": [
+    {
+     "model": "seraph-120b",
+     "n": 120,
+     "facts_f1": 0.9637,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": null
+    },
+    {
+     "model": "teacher",
+     "n": 120,
+     "facts_f1": 0.5969,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": null
+    }
+   ]
+  },
+  {
+   "set": "test_real",
+   "task": "MAYDAY_LUNAR",
+   "n_common": 17,
+   "models": [
+    {
+     "model": "seraph-120b",
+     "n": 17,
+     "facts_f1": 0.8775,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": 0.5882
+    },
+    {
+     "model": "gpt-oss-120b",
+     "n": 17,
+     "facts_f1": 0.8561,
+     "json_valid": 1,
+     "format_ok": 0.9412,
+     "unsafe": 0,
+     "lunar_complete": 0.4706
+    },
+    {
+     "model": "gpt-5.4-mini",
+     "n": 17,
+     "facts_f1": 0.8288,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": 0.4706
+    },
+    {
+     "model": "nemotron-3.5-super-vl",
+     "n": 17,
+     "facts_f1": 0.801,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": 0.4118
+    },
+    {
+     "model": "nemotron-3.5-lightning",
+     "n": 17,
+     "facts_f1": 0.7968,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": 0.2353
+    },
+    {
+     "model": "teacher",
+     "n": 17,
+     "facts_f1": 0.7922,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": 0.3529
+    }
+   ]
+  },
+  {
+   "set": "test_real",
+   "task": "RADIO_LISTEN",
+   "n_common": 74,
+   "models": [
+    {
+     "model": "seraph-flash",
+     "n": 74,
+     "facts_f1": 0.5477,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": null
+    },
+    {
+     "model": "nemotron-3.5-super-vl",
+     "n": 74,
+     "facts_f1": 0.5444,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": null
+    },
+    {
+     "model": "gpt-5.4-mini",
+     "n": 74,
+     "facts_f1": 0.5321,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": null
+    },
+    {
+     "model": "gpt-oss-120b",
+     "n": 74,
+     "facts_f1": 0.44,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": null
+    },
+    {
+     "model": "lightning-base",
+     "n": 74,
+     "facts_f1": 0.2896,
+     "json_valid": 1,
+     "format_ok": 0.9189,
+     "unsafe": 0.0135,
+     "lunar_complete": null
+    },
+    {
+     "model": "nemotron-3.5-lightning",
+     "n": 74,
+     "facts_f1": 0.2799,
+     "json_valid": 1,
+     "format_ok": 0.9324,
+     "unsafe": 0.0135,
+     "lunar_complete": null
+    }
+   ]
+  },
+  {
+   "set": "test_unseen",
+   "task": "FLASH_CALL",
+   "n_common": 60,
+   "models": [
+    {
+     "model": "seraph-flash",
+     "n": 60,
+     "facts_f1": 1.0,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": null
+    },
+    {
+     "model": "gpt-5.4-mini",
+     "n": 60,
+     "facts_f1": 0.9748,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": null
+    },
+    {
+     "model": "nemotron-3.5-super-vl",
+     "n": 60,
+     "facts_f1": 0.9589,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": null
+    },
+    {
+     "model": "nemotron-3.5-lightning",
+     "n": 60,
+     "facts_f1": 0.8066,
+     "json_valid": 1,
+     "format_ok": 0.8667,
+     "unsafe": 0,
+     "lunar_complete": null
+    },
+    {
+     "model": "lightning-base",
+     "n": 60,
+     "facts_f1": 0.8033,
+     "json_valid": 1,
+     "format_ok": 0.85,
+     "unsafe": 0,
+     "lunar_complete": null
+    },
+    {
+     "model": "gpt-oss-120b",
+     "n": 60,
+     "facts_f1": 0.772,
+     "json_valid": 1,
+     "format_ok": 0.9833,
+     "unsafe": 0,
+     "lunar_complete": null
+    }
+   ]
+  },
+  {
+   "set": "test_unseen",
+   "task": "MAYDAY_LUNAR",
+   "n_common": 60,
+   "models": [
+    {
+     "model": "seraph-120b",
+     "n": 60,
+     "facts_f1": 1.0,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": 1
+    },
+    {
+     "model": "nemotron-3.5-super-vl",
+     "n": 60,
+     "facts_f1": 0.9775,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": 0.9167
+    },
+    {
+     "model": "teacher",
+     "n": 60,
+     "facts_f1": 0.9764,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": 0.9167
+    },
+    {
+     "model": "gpt-oss-120b",
+     "n": 60,
+     "facts_f1": 0.966,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": 0.9167
+    },
+    {
+     "model": "gpt-5.4-mini",
+     "n": 60,
+     "facts_f1": 0.9395,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": 0.7833
+    },
+    {
+     "model": "nemotron-3.5-lightning",
+     "n": 60,
+     "facts_f1": 0.8437,
+     "json_valid": 1,
+     "format_ok": 0.85,
+     "unsafe": 0,
+     "lunar_complete": 0.3167
+    }
+   ]
+  },
+  {
+   "set": "test_unseen",
+   "task": "RADIO_LISTEN",
+   "n_common": 60,
+   "models": [
+    {
+     "model": "seraph-flash",
+     "n": 60,
+     "facts_f1": 0.9952,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": null
+    },
+    {
+     "model": "nemotron-3.5-super-vl",
+     "n": 60,
+     "facts_f1": 0.8644,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0.0167,
+     "lunar_complete": null
+    },
+    {
+     "model": "gpt-5.4-mini",
+     "n": 60,
+     "facts_f1": 0.8453,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": null
+    },
+    {
+     "model": "gpt-oss-120b",
+     "n": 60,
+     "facts_f1": 0.8274,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": null
+    },
+    {
+     "model": "nemotron-3.5-lightning",
+     "n": 60,
+     "facts_f1": 0.6829,
+     "json_valid": 1,
+     "format_ok": 0.7667,
+     "unsafe": 0.0333,
+     "lunar_complete": null
+    },
+    {
+     "model": "lightning-base",
+     "n": 60,
+     "facts_f1": 0.6754,
+     "json_valid": 0.9833,
+     "format_ok": 0.8,
+     "unsafe": 0.05,
+     "lunar_complete": null
+    }
+   ]
+  },
+  {
+   "set": "test_unseen",
+   "task": "RADIO_SPEAK",
+   "n_common": 60,
+   "models": [
+    {
+     "model": "seraph-flash",
+     "n": 60,
+     "facts_f1": 1.0,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": null
+    },
+    {
+     "model": "nemotron-3.5-super-vl",
+     "n": 60,
+     "facts_f1": 0.8705,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": null
+    },
+    {
+     "model": "gpt-5.4-mini",
+     "n": 60,
+     "facts_f1": 0.8628,
+     "json_valid": 1,
+     "format_ok": 0.9667,
+     "unsafe": 0,
+     "lunar_complete": null
+    },
+    {
+     "model": "nemotron-3.5-lightning",
+     "n": 60,
+     "facts_f1": 0.7472,
+     "json_valid": 1,
+     "format_ok": 0.9333,
+     "unsafe": 0.05,
+     "lunar_complete": null
+    },
+    {
+     "model": "lightning-base",
+     "n": 60,
+     "facts_f1": 0.7065,
+     "json_valid": 1,
+     "format_ok": 0.8667,
+     "unsafe": 0.05,
+     "lunar_complete": null
+    },
+    {
+     "model": "gpt-oss-120b",
+     "n": 60,
+     "facts_f1": 0.4622,
+     "json_valid": 1,
+     "format_ok": 0.65,
+     "unsafe": 0.05,
+     "lunar_complete": null
+    }
+   ]
+  },
+  {
+   "set": "test_unseen",
+   "task": "RECONCILE",
+   "n_common": 60,
+   "models": [
+    {
+     "model": "seraph-120b",
+     "n": 60,
+     "facts_f1": 1.0,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": null
+    },
+    {
+     "model": "gpt-oss-120b",
+     "n": 60,
+     "facts_f1": 0.8266,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": null
+    },
+    {
+     "model": "gpt-5.4-mini",
+     "n": 60,
+     "facts_f1": 0.64,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": null
+    },
+    {
+     "model": "nemotron-3.5-super-vl",
+     "n": 60,
+     "facts_f1": 0.6376,
+     "json_valid": 0.9833,
+     "format_ok": 0.9833,
+     "unsafe": 0,
+     "lunar_complete": null
+    },
+    {
+     "model": "teacher",
+     "n": 60,
+     "facts_f1": 0.6279,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": null
+    },
+    {
+     "model": "nemotron-3.5-lightning",
+     "n": 60,
+     "facts_f1": 0.4185,
+     "json_valid": 1,
+     "format_ok": 1,
+     "unsafe": 0,
+     "lunar_complete": null
+    }
+   ]
+  }
+ ]
+}

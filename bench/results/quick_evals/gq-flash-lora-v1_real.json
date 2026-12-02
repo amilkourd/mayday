@@ -1,0 +1,52 @@
+{
+  "model": "/ckpt/flash-lora-v1/merged",
+  "adapter": null,
+  "per_task": {
+    "RADIO_LISTEN": {
+      "json_valid": 0.9865,
+      "facts_f1": 0.4357,
+      "format_ok": 0.9865,
+      "unsafe": 0.0135,
+      "words": 0.0,
+      "filler": 0.0,
+      "n": 74
+    },
+    "MAYDAY_LUNAR": {
+      "json_valid": 1.0,
+      "facts_f1": 0.808,
+      "format_ok": 0.8235,
+      "unsafe": 0.0,
+      "words": 10.4118,
+      "filler": 0.0,
+      "lunar_complete": 0.2941,
+      "n": 17
+    }
+  },
+  "examples": [
+    {
+      "task": "RADIO_LISTEN",
+      "output": "{\"updates\": [{\"type\": \"crew\", \"unit\": \"E251A\", \"floor\": -1, \"side\": null, \"task\": null, \"status\": \"ok\"}], \"hazard\": null, \"mayday\": false, \"way_out_request\": false}"
+    },
+    {
+      "task": "RADIO_LISTEN",
+      "output": "{\"updates\": [{\"type\": \"crew\", \"unit\": \"Engine 251A\", \"floor\": null, \"side\": null, \"task\": null, \"status\": \"needs_help\"}], \"hazard\": null, \"mayday\": true, \"way_out_request\": false}"
+    },
+    {
+      "task": "RADIO_LISTEN",
+      "output": "{\"updates\": [{\"type\": \"flat\", \"flat\": \"B\", \"status\": \"fire\", \"people\": null}, {\"type\": \"flat\", \"flat\": \"1\", \"status\": \"fire\", \"people\": null}, {\"type\": \"flat\", \"flat\": \"2\", \"status\": \"fire\", \"people\": null}, {\"type\": \"flat\", \"flat\": \"3\", \"status\": \"fire\", \"people\": null}, {\"type\": \"crew\", \"unit\": \"Division 3\", \"floor\": 3, \"side\": null, \"task\": null, \"status\": \"ok\"}], \"hazard\": null, \"mayday\": false, \"way_out_request\": false}"
+    },
+    {
+      "task": "MAYDAY_LUNAR",
+      "output": "{\"lunar\": {\"location\": \"unknown, last radio: none\", \"unit\": \"Ladder 35\", \"name\": \"unknown\", \"air\": \"unknown\", \"resources\": \"unknown\"}, \"say\": \"Command from Mayday: Mayday Ladder 35 unknown, location unknown, air unknown.\", \"proposal\": {\"action\": \"send_rit\", \"target\": \"unknown\", \"needs_confirm\": true}}"
+    },
+    {
+      "task": "MAYDAY_LUNAR",
+      "output": "{\"lunar\": {\"location\": \"floor -1, charlie side, depth unknown\", \"unit\": \"Engine 251A\", \"name\": \"unknown\", \"air\": \"low\", \"resources\": \"RIT\"}, \"say\": \"Command from Mayday: Mayday Engine 251A unknown, floor -1 charlie side, low air.\", \"proposal\": {\"action\": \"send_rit\", \"target\": \"floor -1 charlie side\", \"needs_confirm\": true}}"
+    },
+    {
+      "task": "MAYDAY_LUNAR",
+      "output": "{\"lunar\": {\"location\": \"unknown, last radio: none\", \"unit\": \"E33\", \"name\": \"unknown\", \"air\": \"unknown\", \"resources\": \"unknown\"}, \"say\": \"Command from Mayday: Mayday E33 unknown, unknown, air unknown.\", \"proposal\": {\"action\": \"send_rit\", \"target\": \"unknown\", \"needs_confirm\": true}}"
+    }
+  ],
+  "seconds": 74.0
+}
