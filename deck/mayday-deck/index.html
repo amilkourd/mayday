@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mayday</title>
 <link rel="icon" href="assets/mayday-mark-white.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Charm:wght@400;700&display=swap">
 <style>
 * { margin: 0 }
 html, body { height: 100%; background: #050506; overflow: hidden }
@@ -110,6 +110,54 @@ section { background: #050506; color: #f4f4f2; font-family: 'Inter', Arial, sans
 @keyframes m4-pop { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: scale(1); } }
 @keyframes m4-pulse { 0% { opacity: 0; transform: scale(1); } 20% { opacity: 0.75; transform: scale(1); } 100% { opacity: 0; transform: scale(2.6); } }
 
+/* The live triangulation, drawn in the Mayday system: black ground, white hairlines, the tag in orange,
+   a frosted readout, and the formula in a calligraphic hand with the live numbers in it. */
+#demo [hidden] { display: none !important }
+#tri { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px }
+.tri-cap { position: absolute; margin: 0; white-space: nowrap; font: 400 22px/1 'JetBrains Mono', 'Courier New', monospace; letter-spacing: 2.5px; color: #f4f4f2 }
+.tri-aud { letter-spacing: 12px; color: #a9aaa6; transform: translateX(-50%) }
+.tri-chip { position: absolute; margin: 0; white-space: nowrap; transform: translate(-50%, -50%); padding: 5px 10px 6px; border-radius: 8px; background: #050506; font: 400 22px/1 'JetBrains Mono', 'Courier New', monospace; font-variant-numeric: tabular-nums; color: #f4f4f2 }
+.tri-pill { position: absolute; margin: 0; white-space: nowrap; transform: translate(-50%, -100%); padding: 10px 18px 11px; border-radius: 999px; background: rgba(36, 38, 37, 0.78); border: 1px solid rgba(255, 255, 255, 0.16); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font: 400 26px/1 'Space Grotesk', Arial, sans-serif; letter-spacing: -0.3px; color: #f4f4f2 }
+.tri-left { position: absolute; margin: 0; white-space: nowrap; transform: translate(-50%, -50%); padding: 20px 38px 22px; border-radius: 999px; background: #ffffff; color: #0a0a0a; font: 500 44px/1 'Space Grotesk', Arial, sans-serif; letter-spacing: -1px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6) }
+
+.tri-hud { position: absolute; left: 1250px; top: 150px; width: 574px; box-sizing: border-box; padding: 26px 30px 10px; background: rgba(78, 84, 78, 0.28); border: 1px solid rgba(255, 255, 255, 0.26); border-radius: 16px; -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px) }
+.tri-hd { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; font: 400 20px/1 'JetBrains Mono', 'Courier New', monospace; letter-spacing: 2px; color: #a9aaa6 }
+.tri-state { display: flex; align-items: center; gap: 12px }
+.tri-state i { display: block; width: 11px; height: 11px; border-radius: 50%; box-sizing: border-box; border: 1.5px solid #a9aaa6 }
+.tri-state b { font-weight: 400; color: #f4f4f2 }
+.tri-state.live i { border: 0; background: #ff8a1f; box-shadow: 0 0 0 5px rgba(255, 138, 31, 0.18), 0 0 14px rgba(255, 138, 31, 0.75) }
+.tri-state.made i { border: 0; background: #f4f4f2 }
+.tri-xy { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 20px 0 22px; border-top: 1px solid rgba(255, 255, 255, 0.22) }
+.tri-xy span, .tri-ln > span { font: 400 22px/1 'JetBrains Mono', 'Courier New', monospace; color: #a9aaa6 }
+.tri-xy p { margin: 12px 0 0; white-space: nowrap; font: 300 94px/1 'Space Grotesk', Arial, sans-serif; letter-spacing: -4.5px; font-variant-numeric: tabular-nums; color: #f4f4f2 }
+.tri-xy b, .tri-ln b { font-weight: 300 }
+.tri-xy small { margin-left: 10px; font-size: 28px; letter-spacing: 0 }
+.tri-ln { display: flex; align-items: baseline; justify-content: space-between; padding: 14px 0 15px; border-top: 1px solid rgba(255, 255, 255, 0.22) }
+.tri-ln p { margin: 0; font: 300 44px/1 'Space Grotesk', Arial, sans-serif; letter-spacing: -1.5px; font-variant-numeric: tabular-nums; color: #f4f4f2 }
+.tri-ln small { margin-left: 8px; font-size: 22px; letter-spacing: 0 }
+.tri-hud sub { font-size: 0.62em }
+.tri-wait { padding: 22px 0 24px; border-top: 1px solid rgba(255, 255, 255, 0.22) }
+.tri-wait h3 { margin: 0; font: 300 52px/1.08 'Space Grotesk', Arial, sans-serif; letter-spacing: -1.8px; color: #f4f4f2 }
+.tri-wait p { margin: 16px 0 0; font: 400 22px/1.5 'JetBrains Mono', 'Courier New', monospace; color: #a9aaa6 }
+.tri-wait p b { font-weight: 400; color: #f4f4f2 }
+
+.tri-formula { position: absolute; left: 1262px; top: 688px; width: 580px; display: flex; flex-direction: column; gap: 12px; font-family: 'Charm', 'Snell Roundhand', 'Apple Chancery', cursive; font-size: 37px; line-height: 1; color: #f4f4f2; font-variant-numeric: tabular-nums }
+.tri-eq { display: flex; align-items: center; gap: 12px; white-space: nowrap }
+.tri-in { padding-left: 34px }
+.tri-gap { margin-top: 14px }
+.tri-frac { display: inline-flex; flex-direction: column; align-items: center }
+.tri-frac > span { white-space: nowrap; padding: 0 8px 4px }
+.tri-frac > span:last-child { padding: 6px 8px 0 }
+.tri-frac > i { height: 1.7px; align-self: stretch; background: currentColor }
+.tri-root { display: inline-flex; align-items: stretch }
+.tri-root svg { width: 20px; height: auto; flex: none }
+.tri-root > span { white-space: nowrap; border-top: 1.8px solid currentColor; padding: 6px 8px 4px 4px }
+.tri-formula sup, .tri-formula sub { font-size: 0.55em; line-height: 0 }
+.tri-formula b { font-weight: 700 }
+
+.tri-foot { position: absolute; left: 96px; top: 996px; width: 1000px; margin: 0; font: 400 28px/1.2 'Space Grotesk', Arial, sans-serif; letter-spacing: -0.3px; color: #a9aaa6 }
+.s-demo.framed > :not(#stageframe):not(.shield) { display: none }
+
 </style></head><body tabindex="-1">
 <div id="stage">
 <section id="cover" data-transition="fade">
@@ -202,7 +250,47 @@ section { background: #050506; color: #f4f4f2; font-family: 'Inter', Arial, sans
 <p class="cap" style="width:120px;text-align:center;top:474px;left:1385px">TAG</p>
 <p id="29768ce2" style="box-sizing:border-box; position:absolute; top:884px; left:515px; width:800px; font-family:'Space Grotesk', Arial, sans-serif; line-height:1.15; letter-spacing:-0.5px"></p>
 </section>
-<section id="demo" class="s-demo"><iframe id="stageframe" title="Live triangulation" tabindex="-1" allow="autoplay; fullscreen"></iframe><div class="shield"></div></section>
+<section id="demo" class="s-demo">
+<img class="logo" src="assets/mayday-lockup-white.svg" alt="Mayday">
+<svg id="tri" viewBox="0 0 1920 1080" width="1920" height="1080" aria-label="The stage seen from above: two anchors on the truck, two range circles, and the tag where they cross"></svg>
+<div id="tri-labels">
+  <p class="tri-cap" id="tri-la">A · TRUCK REAR</p>
+  <p class="tri-cap" id="tri-lb">B · TRUCK FRONT</p>
+  <p class="tri-cap" id="tri-ld"></p>
+  <p class="tri-cap tri-aud" id="tri-aud">AUDIENCE</p>
+  <p class="tri-chip" id="tri-ra"></p>
+  <p class="tri-chip" id="tri-rb"></p>
+  <p class="tri-pill" id="tri-you">Engine 2</p>
+  <p class="tri-left" id="tri-left" hidden>Left the building</p>
+</div>
+
+<div class="tri-hud">
+  <div class="tri-hd"><span>TAG · ULTRA-WIDEBAND</span><span class="tri-state" id="tri-state"><i></i><b id="tri-badge">WAITING</b></span></div>
+  <div class="tri-xy" id="tri-xy">
+    <div><span>x</span><p><b id="tri-x">–.––</b><small>m</small></p></div>
+    <div><span>y</span><p><b id="tri-y">–.––</b><small>m</small></p></div>
+  </div>
+  <div class="tri-wait" id="tri-wait" hidden>
+    <h3 id="tri-waiting">Connecting to the room</h3>
+    <p id="tri-rows"></p>
+  </div>
+  <div class="tri-ln"><span>d</span><p><b id="tri-d">–.––</b><small>m</small></p></div>
+  <div class="tri-ln"><span>r<sub>A</sub></span><p><b id="tri-rA">–.––</b><small>m</small></p></div>
+  <div class="tri-ln"><span>r<sub>B</sub></span><p><b id="tri-rB">–.––</b><small>m</small></p></div>
+</div>
+
+<div class="tri-formula" id="tri-formula" role="math" aria-label="y equals r B squared minus r A squared plus d squared, over two d. x equals the square root of r B squared minus y squared.">
+  <div class="tri-eq"><span>y =</span><span class="tri-frac"><span>r<sub>B</sub><sup>2</sup> − r<sub>A</sub><sup>2</sup> + d<sup>2</sup></span><i></i><span>2d</span></span></div>
+  <div class="tri-eq tri-in"><span>=</span><span class="tri-frac"><span><span id="tri-f-rb">–.––</span><sup>2</sup> − <span id="tri-f-ra">–.––</span><sup>2</sup> + <span id="tri-f-d">–.––</span><sup>2</sup></span><i></i><span>2 · <span id="tri-f-d2">–.––</span></span></span><span>= <b id="tri-f-y">–.––</b></span></div>
+  <div class="tri-eq tri-gap"><span>x =</span><span class="tri-root"><svg viewBox="0 0 20 40" preserveAspectRatio="none" aria-hidden="true"><path d="M1 25 L5 22.5 L10 37.5 L19 1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><span>r<sub>B</sub><sup>2</sup> − y<sup>2</sup></span></span></div>
+  <div class="tri-eq tri-in"><span>=</span><span class="tri-root"><svg viewBox="0 0 20 40" preserveAspectRatio="none" aria-hidden="true"><path d="M1 25 L5 22.5 L10 37.5 L19 1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><span><span id="tri-f-rb2">–.––</span><sup>2</sup> − <span id="tri-f-y2">–.––</span><sup>2</sup></span></span><span>= <b id="tri-f-x">–.––</b></span></div>
+</div>
+
+<p class="tri-foot">Ultra-wideband ranging, about 10 cm in the open.</p>
+
+<iframe id="stageframe" title="Live triangulation" tabindex="-1" allow="autoplay; fullscreen" hidden></iframe>
+<div class="shield" id="stageshield" hidden></div>
+</section>
 <section id="wayout" data-transition="fade">
 <img class="logo" src="assets/mayday-lockup-white.svg" alt="Mayday">
 <p class="time">14:27</p>
@@ -361,12 +449,7 @@ section { background: #050506; color: #f4f4f2; font-family: 'Inter', Arial, sans
 </div>
 <script>
 (() => {
-  const stage = document.getElementById('stage'), slides = [...stage.children], frame = document.getElementById('stageframe');
-  // the stage page: live by default, ?sim=1 for its simulation; stage settings in the deck's address are passed on
-  const q = new URLSearchParams(location.search), sq = new URLSearchParams();
-  sq.set('mode', q.get('sim') ? 'sim' : 'live');
-  for (const k of ['w', 'depth', 'd', 'b', 'side', 'pin']) if (q.get(k)) sq.set(k, q.get(k));
-  frame.src = 'https://mayday-stage.vercel.app/?' + sq.toString();
+  const stage = document.getElementById('stage'), slides = [...stage.children];
   let cur = 0, sx = 0, sy = 0, swiped = 0;
   const fit = () => { const s = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = 'scale(' + s + ') translate(-50%, -50%)'; };
   const go = (n, hash = true) => { n = Math.max(0, Math.min(slides.length - 1, n)); slides[cur].classList.remove('on'); cur = n; const s = slides[cur]; s.classList.add('on');
@@ -382,11 +465,246 @@ section { background: #050506; color: #f4f4f2; font-family: 'Inter', Arial, sans
   addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
   addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
     if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.3) { swiped = Date.now(); go(cur + (dx < 0 ? 1 : -1)); } }, { passive: true });
-  // the clicker only works while this page holds the keyboard: never let the framed page keep it
-  setInterval(() => { if (document.activeElement === frame) { frame.blur(); window.focus(); } }, 250);
   const fromHash = () => { const m = /^#(\d+)$/.exec(location.hash || ''); return m ? +m[1] - 1 : 0; };
   addEventListener('hashchange', () => { const n = fromHash(); if (n !== cur) go(n, false); });
   go(fromHash(), false); window.focus();
 })();
+</script>
+<script src="assets/livekit-client.umd.js"></script>
+<script>
+// The live triangulation slide. Two ranges from the phones in, one position out, with the formula the truck uses.
+// Data: the same LiveKit room as the stage page (topics "pos" and "status"). Geometry in code, never a model.
+// If the room cannot be reached from here, the slide falls back to the stage page itself, framed.
+(() => {
+  const sec = document.getElementById('demo');
+  if (!sec) return;
+  const $ = id => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  const num = (k, a, b, dflt) => { const v = q.get(k); if (v === null || v.trim() === '') return dflt; const n = Number(v); return Number.isFinite(n) && n >= a && n <= b ? n : dflt; };
+  const CFG = { sim: !!q.get('sim'), frame: !!q.get('frame'), W: num('w', 1, 40, 6), DEPTH: num('depth', 1, 40, 4), dManual: num('d', 0.3, 40, null), b: num('b', 0, 40, 0), right: q.get('side') !== 'left', pin: q.get('pin') || '', drop: 0.5 };
+  const fmt = v => (v === null || v === undefined || !Number.isFinite(v) ? '–.––' : v.toFixed(2).replace('-', '−'));
+  const locate = (rA, rB, d) => {
+    if (![rA, rB, d].every(Number.isFinite) || d <= 0 || rA < 0 || rB < 0) return null;
+    const y = (rB * rB - rA * rA + d * d) / (2 * d), x2 = rB * rB - y * y;
+    return { x: x2 < 0 ? 0 : Math.sqrt(x2), y };
+  };
+
+  // ── fallback: the stage page itself, framed; it must never keep the keyboard (the clicker drives the deck)
+  const frame = $('stageframe');
+  const useFrame = () => {
+    if (sec.classList.contains('framed')) return;
+    const sq = new URLSearchParams();
+    sq.set('mode', CFG.sim ? 'sim' : 'live');
+    for (const k of ['w', 'depth', 'd', 'b', 'side', 'pin']) if (q.get(k)) sq.set(k, q.get(k));
+    frame.src = 'https://mayday-stage.vercel.app/?' + sq.toString();
+    frame.hidden = false; $('stageshield').hidden = false; sec.classList.add('framed');
+  };
+  setInterval(() => { if (document.activeElement === frame) { frame.blur(); window.focus(); } }, 250);
+  if (CFG.frame) { useFrame(); return; }
+
+  // ── simulation (?sim=1): the stage page's scripted walk, same noise, same formula
+  const SIM_D = CFG.dManual !== null ? CFG.dManual : 4;
+  const walk = (() => {
+    const W = CFG.W, DP = CFG.DEPTH, k = (fx, fy, hold = 0) => ({ sx: fx * W, sy: fy * DP, alt: 0, hold });
+    const ks = [k(0.5, 0.5, 1), k(0.78, 0.72), k(0.3, 0.8, 0.6), k(0.18, 0.35), k(0.55, 0.22, 0.6), k(0.85, 0.42), k(0.5, 0.1, 0.4), { sx: 0.5 * W, sy: -0.9, alt: -1, hold: 3 }, k(0.5, 0.3)];
+    const legs = ks.map((from, i) => { const to = ks[(i + 1) % ks.length]; return { from, to, move: Math.max(0.6, Math.hypot(to.sx - from.sx, to.sy - from.sy)) }; });
+    const total = legs.reduce((s, l) => s + l.from.hold + l.move, 0), ease = u => u * u * (3 - 2 * u);
+    return time => {
+      let t = ((time % total) + total) % total;
+      for (const { from, to, move } of legs) {
+        if (t < from.hold) return from;
+        t -= from.hold;
+        if (t < move) { const u = ease(t / move); return { sx: from.sx + (to.sx - from.sx) * u, sy: from.sy + (to.sy - from.sy) * u, alt: from.alt + (to.alt - from.alt) * u }; }
+        t -= move;
+      }
+      return ks[0];
+    };
+  })();
+  const gauss = s => s * Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+  let simClock = 0, simPos = null, simSeq = 0, simReading = null, simAcc = 0;
+  const simStep = dt => {
+    simClock += dt;
+    const tg = walk(simClock);
+    if (!simPos) simPos = { sx: tg.sx, sy: tg.sy, alt: tg.alt };
+    const kk = 1 - Math.exp(-dt / 0.2);
+    simPos.sx += (tg.sx - simPos.sx) * kk; simPos.sy += (tg.sy - simPos.sy) * kk; simPos.alt += (tg.alt - simPos.alt) * kk;
+    const x = Math.max(0, simPos.sx), y = simPos.sy - CFG.b;
+    simReading = { rA: Math.max(0, Math.hypot(x, y - SIM_D) + gauss(0.015)), rB: Math.max(0, Math.hypot(x, y) + gauss(0.015)), d: SIM_D, altitude: simPos.alt + gauss(0.02), seq: simSeq++ };
+  };
+
+  // ── the phones: a listener in the stage room
+  const L = { room: 'off', error: null, present: { tag: false, A: false, B: false }, pos: null, posAt: 0, status: {} };
+  const IDENT = { tag: 'tag', A: 'anchor-a', B: 'anchor-b' };
+  let fails = 0, connectedOnce = false;
+  async function join() {
+    try {
+      L.room = 'token'; L.error = null;
+      const LK = window.LivekitClient;
+      if (!LK) throw new Error('The LiveKit library did not load');
+      const res = await fetch('api/token' + (CFG.pin ? '?pin=' + encodeURIComponent(CFG.pin) : ''), { cache: 'no-store' });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || !body.token) throw new Error(body.error || 'The token endpoint answered ' + res.status);
+      const r = new LK.Room(), dec = new TextDecoder();
+      const present = () => { const ids = new Set(Array.from(r.remoteParticipants.values(), p => p.identity)); L.present = { tag: ids.has(IDENT.tag), A: ids.has(IDENT.A), B: ids.has(IDENT.B) }; };
+      r.on(LK.RoomEvent.DataReceived, (payload, participant, kind, topic) => {
+        if (topic !== 'pos' && topic !== 'status') return;
+        try {
+          const m = JSON.parse(dec.decode(payload)), at = performance.now();
+          if (m.type === 'pos') { L.pos = m; L.posAt = at; } else if (m.type === 'status' && m.from in IDENT) L.status[m.from] = { message: m, at };
+        } catch (e) { /* not ours */ }
+      });
+      r.on(LK.RoomEvent.ParticipantConnected, present);
+      r.on(LK.RoomEvent.ParticipantDisconnected, present);
+      r.on(LK.RoomEvent.Reconnecting, () => { L.room = 'reconnecting'; });
+      r.on(LK.RoomEvent.Reconnected, () => { L.room = 'connected'; present(); });
+      r.on(LK.RoomEvent.Disconnected, () => { L.room = 'failed'; L.error = 'The link to the room dropped'; setTimeout(join, 3000); });
+      L.room = 'connecting';
+      await r.connect(body.url, body.token);
+      L.room = 'connected'; connectedOnce = true; fails = 0; present();
+    } catch (e) {
+      L.room = 'failed'; L.error = e && e.message ? e.message : String(e); fails++;
+      if (!connectedOnce && fails >= 3) useFrame(); else setTimeout(join, 3000);
+    }
+  }
+  if (!CFG.sim) join();
+
+  // ── one state, whatever the source (the stage page's own rules)
+  let zero = null, lastSeq = -1, left = false;
+  function compute(now) {
+    const reading = CFG.sim ? simReading : (L.pos && { rA: L.pos.rA, rB: L.pos.rB, d: L.pos.d, altitude: L.pos.altitude, seq: L.pos.seq });
+    const stale = !CFG.sim && (!L.pos || now - L.posAt > 1500);
+    let anchorD = null;
+    for (const [id, other] of [['A', 'B'], ['B', 'A']]) {
+      const rep = L.status[id];
+      if (!rep || now - rep.at > 5000) continue;
+      const v = rep.message.baseline != null ? rep.message.baseline : (rep.message.dist ? rep.message.dist[other] : null);
+      if (typeof v === 'number') { anchorD = v; break; }
+    }
+    const phoneD = CFG.sim ? null : (reading && typeof reading.d === 'number' ? reading.d : anchorD);
+    const d = CFG.sim ? SIM_D : (CFG.dManual !== null ? CFG.dManual : phoneD);
+    const rA = reading && typeof reading.rA === 'number' ? Math.max(0, reading.rA) : null;
+    const rB = reading && typeof reading.rB === 'number' ? Math.max(0, reading.rB) : null;
+    const fix = rA !== null && rB !== null && d !== null ? locate(rA, rB, d) : null;
+
+    // barometer: height against the stage; the anchors' barometers cancel the room's drift
+    const refs = ['A', 'B'].map(id => L.status[id]).filter(s => s && now - s.at < 5000 && typeof s.message.altitude === 'number').map(s => s.message.altitude);
+    const reference = refs.length ? refs.reduce((a, b) => a + b, 0) / refs.length : null;
+    const altitude = reading && typeof reading.altitude === 'number' ? reading.altitude : null, seq = reading ? reading.seq : -1;
+    const restarted = seq >= 0 && seq < lastSeq - 20;
+    lastSeq = seq;
+    if (altitude !== null && (zero === null || restarted)) zero = { tag: altitude, reference };
+    const height = altitude !== null && zero !== null ? altitude - zero.tag - (reference !== null && zero.reference !== null ? reference - zero.reference : 0) : null;
+    if (height !== null && !left && height < -CFG.drop) left = true; else if (height !== null && left && height > -CFG.drop / 2) left = false;
+
+    let waiting = null;
+    if (!CFG.sim && (!fix || stale)) {
+      if (L.room === 'failed') waiting = 'Not connected to the room';
+      else if (L.room !== 'connected') waiting = 'Connecting to the room';
+      else if (!L.pos || stale) waiting = L.present.tag ? 'Waiting for the tag’s position' : 'Waiting for the tag phone';
+      else if (rA === null && rB === null) waiting = 'Waiting for Phone A and Phone B';
+      else if (rA === null) waiting = 'Waiting for Phone A';
+      else if (rB === null) waiting = 'Waiting for Phone B';
+      else if (d === null) waiting = 'Waiting for the baseline d';
+    }
+    const made = CFG.sim || (!waiting && L.pos && L.pos.synthetic === true);
+    const held = !CFG.sim && !waiting && L.pos && (L.pos.stA !== 'ranging' || L.pos.stB !== 'ranging');
+    const badge = CFG.sim ? 'SIMULATION' : made ? 'SIMULATOR DATA' : waiting ? 'WAITING' : held ? 'HOLDING' : 'LIVE';
+    return { d, rA: d !== null ? rA : null, rB: d !== null ? rB : null, fix: waiting ? null : fix, dim: stale || held, left, waiting, badge, made };
+  }
+
+  // ── the drawing, on the slide's 1920x1080 canvas
+  const BOX = { x0: 96, x1: 1170, y0: 170, y1: 930 }, GUT = 176, FAR = 10, TOP = 56, BOT = 112;
+  const bw = BOX.x1 - BOX.x0, bh = BOX.y1 - BOX.y0;
+  const scale = Math.min((bw - GUT - FAR) / CFG.W, (bh - TOP - BOT) / CFG.DEPTH);
+  const stageW = CFG.W * scale, stageH = CFG.DEPTH * scale, slack = (bw - GUT - FAR - stageW) / 2;
+  const dir = CFG.right ? -1 : 1, edgeX = CFG.right ? BOX.x1 - GUT - slack : BOX.x0 + GUT + slack;
+  const frontY = BOX.y0 + TOP + (bh - TOP - BOT - stageH) / 2 + stageH;
+  const px = (x, y) => ({ X: edgeX + dir * x * scale, Y: frontY - (y + CFG.b) * scale });
+  const n = v => v.toFixed(1);
+  const svg = $('tri');
+  let grid = '';
+  for (let m = 1; m < CFG.W; m++) { const X = edgeX + dir * m * scale; grid += `<line x1="${n(X)}" y1="${n(frontY)}" x2="${n(X)}" y2="${n(frontY - stageH)}"/>`; }
+  for (let m = 1; m < CFG.DEPTH; m++) { const Y = frontY - m * scale; grid += `<line x1="${n(edgeX)}" y1="${n(Y)}" x2="${n(edgeX + dir * stageW)}" y2="${n(Y)}"/>`; }
+  svg.innerHTML = `<defs><radialGradient id="tri-halo"><stop offset="0" stop-color="#ff8a1f" stop-opacity="0.6"/><stop offset="0.45" stop-color="#ff8a1f" stop-opacity="0.17"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient>`
+    + `<clipPath id="tri-clip"><rect x="30" y="140" width="1190" height="850"/></clipPath></defs>`
+    + `<rect x="${n(Math.min(edgeX, edgeX + dir * stageW))}" y="${n(frontY - stageH)}" width="${n(stageW)}" height="${n(stageH)}" fill="#08080a" stroke="#f4f4f2" stroke-width="1.5"/>`
+    + `<g stroke="#ffffff" stroke-opacity="0.07" stroke-width="1">${grid}</g><g id="tri-dyn"></g>`;
+  const dyn = $('tri-dyn');
+  const place = (el, X, Y) => { el.style.left = n(X) + 'px'; el.style.top = n(Y) + 'px'; };
+  const la = $('tri-la'), lb = $('tri-lb'), ld = $('tri-ld'), ra = $('tri-ra'), rb = $('tri-rb'), you = $('tri-you'), lf = $('tri-left');
+  if (CFG.right) { la.style.transform = lb.style.transform = 'translateX(-100%)'; } else { ld.style.transform = 'translateX(-100%)'; }
+  place($('tri-aud'), edgeX + dir * stageW / 2, frontY + 66);
+  place(lf, edgeX + dir * stageW / 2, frontY - stageH / 2);
+
+  function draw(st, f) {
+    const baseline = st.d !== null ? st.d : Math.max(0.5, CFG.DEPTH - CFG.b), B = px(0, 0), A = px(0, baseline);
+    const fix = f && st.d ? locate(f.rA, f.rB, st.d) : null, p = fix && !st.waiting ? px(fix.x, fix.y) : null;
+    let s = '';
+    if (f && st.d && !st.waiting) s += `<clipPath id="tri-in"><rect x="${n(Math.min(edgeX, edgeX + dir * stageW))}" y="${n(frontY - stageH)}" width="${n(stageW)}" height="${n(stageH + (p && p.Y > frontY ? p.Y - frontY + 60 : 0))}"/></clipPath><g clip-path="url(#tri-in)" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5"><circle cx="${n(A.X)}" cy="${n(A.Y)}" r="${n(f.rA * scale)}"/><circle cx="${n(B.X)}" cy="${n(B.Y)}" r="${n(f.rB * scale)}"/></g>`;
+    if (f && p) for (let i = 1; i < f.trail.length; i++) { const a = px(f.trail[i - 1].x, f.trail[i - 1].y), b = px(f.trail[i].x, f.trail[i].y); s += `<line x1="${n(a.X)}" y1="${n(a.Y)}" x2="${n(b.X)}" y2="${n(b.Y)}" stroke="#ff8a1f" stroke-opacity="${(0.5 * i / f.trail.length).toFixed(2)}" stroke-width="4" stroke-linecap="round"/>`; }
+    if (p) s += `<g stroke="#ffffff" stroke-opacity="0.42" stroke-width="1.5" stroke-dasharray="7 7"><line x1="${n(A.X)}" y1="${n(A.Y)}" x2="${n(p.X)}" y2="${n(p.Y)}"/><line x1="${n(B.X)}" y1="${n(B.Y)}" x2="${n(p.X)}" y2="${n(p.Y)}"/></g>`;
+    const bx = edgeX - dir * 20;
+    s += `<line x1="${n(bx)}" y1="${n(A.Y)}" x2="${n(bx)}" y2="${n(B.Y)}" stroke="#f4f4f2" stroke-opacity="0.75" stroke-width="1.5"/>`;
+    s += `<rect x="${n(A.X - 11)}" y="${n(A.Y - 11)}" width="22" height="22" fill="#ffffff"/><rect x="${n(B.X - 11)}" y="${n(B.Y - 11)}" width="22" height="22" fill="#ffffff"/>`;
+    if (p) s += `<g opacity="${st.dim ? 0.4 : 1}"><circle cx="${n(p.X)}" cy="${n(p.Y)}" r="84" fill="url(#tri-halo)"/><circle cx="${n(p.X)}" cy="${n(p.Y)}" r="16" fill="${st.left ? '#050506' : '#ff8a1f'}" stroke="#ff8a1f" stroke-width="3"/></g>`;
+    dyn.innerHTML = s;
+
+    place(la, edgeX - dir * 12, A.Y - 48); place(lb, edgeX - dir * 12, B.Y + 26);
+    ld.textContent = st.d !== null ? 'd ' + st.d.toFixed(2) + ' m' : '';
+    place(ld, edgeX - dir * 38, (A.Y + B.Y) / 2 - 11);
+    ld.style.visibility = Math.abs(A.Y - B.Y) > 90 ? 'visible' : 'hidden';
+    for (const [el, from, name, val] of [[ra, A, 'A', f && f.rA], [rb, B, 'B', f && f.rB]]) {
+      el.hidden = !p;
+      if (p) { el.innerHTML = `r<sub>${name}</sub> ${val.toFixed(2)}`; place(el, (from.X + p.X) / 2, (from.Y + p.Y) / 2); }
+    }
+    you.hidden = !p;
+    if (p) { place(you, p.X, p.Y - 34); you.style.opacity = st.dim ? 0.5 : 1; }
+    lf.hidden = !(p && st.left);
+  }
+
+  const T = { formula: $('tri-formula'), x: $('tri-x'), y: $('tri-y'), d: $('tri-d'), rA: $('tri-rA'), rB: $('tri-rB'), badge: $('tri-badge'), state: $('tri-state'), xy: $('tri-xy'), wait: $('tri-wait'), waiting: $('tri-waiting'), rows: $('tri-rows'),
+    fra: $('tri-f-ra'), frb: $('tri-f-rb'), fd: $('tri-f-d'), fd2: $('tri-f-d2'), fy: $('tri-f-y'), frb2: $('tri-f-rb2'), fy2: $('tri-f-y2'), fx: $('tri-f-x') };
+  function hud(st) {
+    const x = st.fix ? st.fix.x : null, y = st.fix ? st.fix.y : null;
+    T.badge.textContent = st.badge;
+    T.state.className = 'tri-state' + (st.badge === 'LIVE' ? ' live' : st.made ? ' made' : '');
+    T.xy.hidden = !!st.waiting; T.wait.hidden = !st.waiting; T.formula.hidden = !!st.waiting;
+    if (st.waiting) {
+      T.waiting.textContent = st.waiting;
+      const inRoom = id => (L.present[id] || (L.status[id] && performance.now() - L.status[id].at < 4000) ? 'in the room' : 'not in the room');
+      T.rows.innerHTML = L.room === 'connected' ? `<b>Tag</b> ${inRoom('tag')}<br><b>Phone A</b> ${inRoom('A')}<br><b>Phone B</b> ${inRoom('B')}` : (L.error ? L.error + '. Retrying.' : 'Asking for the room.');
+    }
+    T.x.textContent = fmt(x); T.y.textContent = fmt(y); T.d.textContent = fmt(st.d); T.rA.textContent = fmt(st.rA); T.rB.textContent = fmt(st.rB);
+    T.fra.textContent = fmt(st.rA); T.frb.textContent = T.frb2.textContent = fmt(st.rB); T.fd.textContent = T.fd2.textContent = fmt(st.d);
+    T.fy.textContent = T.fy2.textContent = fmt(y); T.fx.textContent = fmt(x);
+  }
+
+  // ── it starts when the clicker reaches the slide, and only runs while the slide is up
+  let f = null, lastT = performance.now(), lastHud = 0, wasOn = false;
+  function tick(now) {
+    requestAnimationFrame(tick);
+    if (!sec.classList.contains('on') || sec.classList.contains('framed')) { wasOn = false; return; }
+    if (!wasOn) {
+      wasOn = true; f = null; lastT = now; lastHud = 0;
+      if (CFG.sim) { simClock = 0; simPos = null; simReading = null; simAcc = 0; zero = null; left = false; lastSeq = -1; }
+    }
+    const dt = Math.min(0.1, (now - lastT) / 1000);
+    lastT = now;
+    if (CFG.sim) { simAcc += dt; while (simAcc >= 0.1) { simStep(0.1); simAcc -= 0.1; } if (!simReading) simStep(0.1); }
+    const st = compute(now);
+    if (st.rA === null || st.rB === null || st.waiting) f = null;
+    else {
+      // ease the two radii between samples; the dot is always where the two drawn circles cross
+      const k = f ? 1 - Math.exp(-dt / 0.09) : 1, rA = f ? f.rA + (st.rA - f.rA) * k : st.rA, rB = f ? f.rB + (st.rB - f.rB) * k : st.rB;
+      const trail = f ? f.trail.filter(pt => now - pt.t < 2200) : [], fx = st.d ? locate(rA, rB, st.d) : null, tip = trail[trail.length - 1];
+      if (fx && (!tip || Math.hypot(tip.x - fx.x, tip.y - fx.y) > 0.02)) trail.push({ x: fx.x, y: fx.y, t: now });
+      f = { rA, rB, trail };
+    }
+    draw(st, f);
+    if (now - lastHud > 100) { lastHud = now; hud(st); }
+  }
+  requestAnimationFrame(tick);
+})();
+
 </script>
 </body></html>
