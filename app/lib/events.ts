@@ -79,6 +79,8 @@ export interface Hazard {
   flat: string | null;
   t: number;
   lookup: { source: string; line: string } | null;
+  /** reported live: no guide lookup is running for it */
+  noLookup: boolean;
 }
 export interface Lunar {
   location: { level: number; side: string; depth_m: number; flat: string; source: string; x: number; y: number };
@@ -244,6 +246,7 @@ export function reduce(events: Ev[], t: number, decisions: Record<string, { d: D
             flat: e.flat,
             t: e.t,
             lookup: null,
+            noLookup: !!e.data.no_lookup,
           });
         }
         break;
@@ -327,7 +330,7 @@ export function flatLine(f: Flat): string {
     case "inside":
       return `${f.people} inside${f.cannotWalk ? ` · ${f.cannotWalk} can't walk` : ""}`;
     case "out":
-      return `${f.people} out`;
+      return f.people ? `${f.people} out` : "Out";
     case "not_home":
       return "Not home";
     case "no_answer":

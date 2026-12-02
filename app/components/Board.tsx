@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { floorName } from "@/lib/building";
 import { clock, flatLine, per, type Crew, type Flat, type Hazard, type Incident, type Order } from "@/lib/events";
+import type { ModelStatus } from "@/lib/live";
 import { replay, useReplay } from "@/lib/replay";
 import CallDrawer from "./CallDrawer";
 import Chrome from "./Chrome";
@@ -128,9 +129,48 @@ function HazardCard({ h }: { h: Hazard }) {
             </span>
           </div>
         </div>
-      ) : (
+      ) : h.noLookup ? null : (
         <span className="text-[13.5px] text-ink2">Looking it up in official guides…</span>
       )}
+    </div>
+  );
+}
+
+/** Speak on the radio as a crew: the line goes to Seraph Flash like any transmission. */
+function RadioBox() {
+  const [line, setLine] = useState("");
+  return (
+    <form
+      className="row flex items-center gap-2 py-1.5 pl-4 pr-1.5"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!line.trim()) return;
+        replay.say(line);
+        setLine("");
+      }}
+    >
+      <input
+        value={line}
+        onChange={(e) => setLine(e.target.value)}
+        maxLength={300}
+        placeholder="Engine 5, flat 1.1 primary search negative"
+        aria-label="Say something on the radio as a crew"
+        className="min-w-0 grow bg-transparent text-[15px] outline-none placeholder:text-ink2"
+      />
+      <button type="submit" className="btn btn-primary !h-10 !px-4">
+        Transmit
+      </button>
+    </form>
+  );
+}
+
+function ModelPill({ m }: { m: ModelStatus }) {
+  const text = m.last ? `${m.last.model} · ${(m.last.ms / 1000).toFixed(1)} s` : m.recorded ? "Recorded answers" : "Models standing by";
+  return (
+    <div className="glass pointer-events-auto hidden items-center gap-3 !rounded-full px-5 py-3.5 lg:flex">
+      <span className={`dot ${m.pending ? "" : m.last ? "" : "dot-off"}`} />
+      <span className="display text-[15px]">{text}</span>
+      {m.recorded ? <span className="mono text-[13px] text-ink2">{m.recorded} recorded</span> : null}
     </div>
   );
 }
@@ -171,8 +211,9 @@ function Command({ s, onMayday }: { s: Incident; onMayday: () => void }) {
           ))}
         </Group>
       ) : null}
-      {radio.length ? (
+      {
         <Group icon={<Icon.radio size={19} />} title="Radio">
+          <RadioBox />
           {radio.map((r) => (
             <div key={r.id} className={`flex gap-3 px-4 py-3 ${r.mayday ? "tint-red !rounded-[20px]" : "row"}`}>
               <span className={`mono w-8 pt-0.5 text-[12.5px] ${r.dir === "out" ? "text-orange" : "text-ink2"}`}>{r.dir === "out" ? "Out" : "In"}</span>
@@ -181,13 +222,13 @@ function Command({ s, onMayday }: { s: Incident; onMayday: () => void }) {
             </div>
           ))}
         </Group>
-      ) : null}
+      }
     </aside>
   );
 }
 
 export default function Board() {
-  const { incident: s } = useReplay();
+  const { incident: s, models } = useReplay();
   const [flat, setFlat] = useState<string | null>(null);
   const [maydayOpen, setMaydayOpen] = useState(true);
   const [q, setQ] = useState("");
@@ -267,8 +308,9 @@ export default function Board() {
           {flat ? <CallDrawer flat={flat} incident={s} onClose={() => setFlat(null)} /> : <Command s={s} onMayday={() => setMaydayOpen(true)} />}
       </div>
 
-      <div className="pointer-events-none fixed inset-x-0 bottom-3 z-20 flex justify-center px-3 lg:absolute lg:bottom-5 lg:px-5">
+      <div className="pointer-events-none fixed inset-x-0 bottom-3 z-20 flex items-center justify-center gap-3 px-3 lg:absolute lg:bottom-5 lg:px-5">
         <Transport />
+        <ModelPill m={models} />
       </div>
 
       {mayday && maydayOpen ? <MaydayView incident={s} onClose={() => setMaydayOpen(false)} /> : null}

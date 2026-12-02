@@ -2,9 +2,11 @@
 // The replay: the exercise's event file played on a clock. The live incident server will feed the same store.
 import { useMemo, useSyncExternalStore } from "react";
 import raw from "@/data/replay.json";
-import { reduce, type Decision, type Ev } from "./events";
+import { reduce, type Decision } from "./events";
+import { FILE, live } from "./live";
 
-export const EVENTS = raw.events as unknown as Ev[];
+/** The exercise as recorded: what the report, the timeline and the incident list read. */
+export const EVENTS = FILE;
 export const DURATION: number = raw.duration;
 
 interface Snap {
@@ -12,9 +14,11 @@ interface Snap {
   playing: boolean;
   speed: number;
   decisions: Record<string, { d: Decision; t: number }>;
+  /** bumped each time a model answer lands */
+  v: number;
 }
 
-let snap: Snap = { t: 0, playing: false, speed: 1, decisions: {} };
+let snap: Snap = { t: 0, playing: false, speed: 1, decisions: {}, v: 0 };
 const SERVER: Snap = snap;
 const listeners = new Set<() => void>();
 let precise = 0;
@@ -33,6 +37,7 @@ function tick() {
   const dt = Math.min(1.5, (now - last) / 1000);
   last = now;
   precise = Math.min(DURATION, precise + dt * snap.speed);
+  live.pump(precise);
   const shown = Math.floor(precise * 5) / 5;
   if (precise >= DURATION) {
     set({ t: DURATION, playing: false });
@@ -66,11 +71,17 @@ export const replay = {
     // decisions made on screen after the point we jump back to are forgotten
     const decisions = Object.fromEntries(Object.entries(snap.decisions).filter(([, d]) => d.t <= precise));
     set({ t: Math.floor(precise * 5) / 5, decisions });
+    live.pump(precise);
   },
   restart() {
     precise = 0;
+    live.reset();
     set({ t: 0, decisions: {} });
     replay.play();
+  },
+  /** A transmission typed on the Board, sent through the same path as the radio. */
+  say(text: string) {
+    live.say(text);
   },
   setSpeed(speed: number) {
     set({ speed });
@@ -82,7 +93,12 @@ export const replay = {
   now: () => precise,
 };
 
-if (typeof window !== "undefined") (window as unknown as { __replay: typeof replay }).__replay = replay;
+live.bind({ now: () => precise, changed: () => set({ v: snap.v + 1 }) });
+
+if (typeof window !== "undefined") {
+  (window as unknown as { __replay: typeof replay }).__replay = replay;
+  (window as unknown as { __live: typeof live }).__live = live;
+}
 
 const subscribe = (l: () => void) => {
   listeners.add(l);
@@ -95,8 +111,10 @@ export function useReplay() {
     () => snap,
     () => SERVER,
   );
-  const incident = useMemo(() => reduce(EVENTS, s.t, s.decisions), [s.t, s.decisions]);
-  return { ...s, incident, duration: DURATION };
+  // s.v changes when a model answer lands: the list of events is then a new one
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const incident = useMemo(() => reduce(live.events(), s.t, s.decisions), [s.t, s.decisions, s.v]);
+  return { ...s, incident, duration: DURATION, models: live.status() };
 }
 
 /** The whole exercise, reduced to its end: what the report and the incident list read. */
